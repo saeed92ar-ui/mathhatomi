@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آزمایشگاه ریاضی | دبیرستان انرژی اتمی بندرعباس</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <header class="school-header">
+        <div class="logo-wrapper" title="دبیرستان انرژی اتمی بندرعباس">
+            <svg width="74" height="74" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="45" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4 3"/>
+                <g class="atomic-orbit">
+                    <ellipse cx="50" cy="50" rx="38" ry="14" transform="rotate(30 50 50)" stroke="#00d2ff" stroke-width="2.2"/>
+                    <circle cx="83" cy="69" r="3.2" fill="#fbbf24"/>
+                </g>
+                <g class="atomic-orbit-2">
+                    <ellipse cx="50" cy="50" rx="38" ry="14" transform="rotate(-30 50 50)" stroke="#38bdf8" stroke-width="2.2"/>
+                    <circle cx="17" cy="69" r="3.2" fill="#00d2ff"/>
+                </g>
+                <ellipse cx="50" cy="50" rx="38" ry="14" transform="rotate(90 50 50)" stroke="#7dd3fc" stroke-width="1.8" stroke-opacity="0.8"/>
+                <circle cx="50" cy="50" r="13" fill="url(#coreGrad)" stroke="#fbbf24" stroke-width="1.5"/>
+                <text x="50" y="55" text-anchor="middle" fill="#071324" font-size="16" font-weight="900" font-family="serif">π</text>
+                <defs>
+                    <linearGradient id="coreGrad" x1="37" y1="37" x2="63" y2="63" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#fbbf24"/>
+                        <stop offset="1" stop-color="#38bdf8"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+
+        <div class="school-badge">⚛️ دبیرستان دوره اول انرژی اتمی بندرعباس</div>
+        <h1>سامانه هوشمند محاسبات و رسم ریاضی پایه هشتم</h1>
+        <p>پروژه پژوهشی درس ریاضی • هندسه، جبر، نظریه اعداد و قضایای مثلث</p>
+    </header>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('geometry', this)">📐 هندسه (مساحت و حجم)</button>
+            <button class="tab-btn" onclick="switchTab('algebra', this)">🔤 ساده‌سازی جبری</button>
+            <button class="tab-btn" onclick="switchTab('gcd_lcm', this)">🔢 ب.م.م و ک.م.م</button>
+            <button class="tab-btn" onclick="switchTab('pythagoras', this)">📏 قضیه فیثاغورس</button>
+            <button class="tab-btn" onclick="switchTab('heron', this)">🔺 قضیه هرون</button>
+        </div>
+
+        <!-- بخش ۱: هندسه -->
+        <div id="geometry" class="section active">
+            <div class="input-group" style="margin-bottom: 18px;">
+                <label>شکل هندسی یا حجم مورد نظر را انتخاب کنید:</label>
+                <select id="shape-select" onchange="renderShapeInputs()">
+                    <optgroup label="اشکال دو بعدی (مساحت و محیط)">
+                        <option value="square">مربع</option>
+                        <option value="rectangle">مستطیل</option>
+                        <option value="triangle">مثلث (با قاعده و ارتفاع)</option>
+                        <option value="circle">دایره</option>
+                        <option value="trapezoid">ذوزنقه</option>
+                        <option value="rhombus">لوزی</option>
+                    </optgroup>
+                    <optgroup label="احجام سه بعدی (حجم و مساحت کل)">
+                        <option value="cube">مکعب</option>
+                        <option value="cuboid">مکعب مستطیل</option>
+                        <option value="cylinder">استوانه</option>
+                        <option value="sphere">کره</option>
+                    </optgroup>
+                </select>
+            </div>
+            <div id="shape-inputs" class="form-grid"></div>
+            <button class="calc-btn" onclick="calculate('geometry')">محاسبه و رسم شکل هندسی</button>
+        </div>
+
+        <!-- بخش ۲: جبر -->
+        <div id="algebra" class="section">
+            <p class="hint">راهنما: جمع و تفریق جملات متشابه، توان و ضرب عدد در پرانتز پشتیبانی می‌شود. مثال: 3x + 2y - x + 5y یا 2*(3x - 4) + 5x</p>
+            <div class="input-group" style="margin-bottom: 18px;">
+                <label>عبارت جبری را وارد کنید:</label>
+                <input type="text" id="alg-expr" class="ltr-input" placeholder="مثال: 4a - 2b + 3a + 7b - 5">
+            </div>
+            <button class="calc-btn" onclick="calculate('algebra')">ساده و مرتب کن</button>
+        </div>
+
+        <!-- بخش ۳: ب.م.م و ک.م.م -->
+        <div id="gcd_lcm" class="section">
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>عدد اول (طبیعی):</label>
+                    <input type="number" id="num1" placeholder="مثلاً 24">
+                </div>
+                <div class="input-group">
+                    <label>عدد دوم (طبیعی):</label>
+                    <input type="number" id="num2" placeholder="مثلاً 36">
+                </div>
+            </div>
+            <button class="calc-btn" onclick="calculate('gcd_lcm')">محاسبه ب.م.م و ک.م.م</button>
+        </div>
+
+        <!-- بخش ۴: فیثاغورس -->
+        <div id="pythagoras" class="section">
+            <div class="input-group" style="margin-bottom: 15px;">
+                <label>کدام ضلع مجهول است؟</label>
+                <select id="pyth-mode" onchange="updatePythLabels()">
+                    <option value="hypotenuse">محاسبه وتر (با داشتن دو ضلع قائمه)</option>
+                    <option value="leg">محاسبه یکی از اضلاع قائمه (با داشتن وتر و ضلع دیگر)</option>
+                </select>
+            </div>
+            <div class="form-grid">
+                <div class="input-group">
+                    <label id="pyth-lbl-1">ضلع قائمه اول (a):</label>
+                    <input type="number" step="any" id="pyth-a" placeholder="مثلاً 3">
+                </div>
+                <div class="input-group">
+                    <label id="pyth-lbl-2">ضلع قائمه دوم (b):</label>
+                    <input type="number" step="any" id="pyth-b" placeholder="مثلاً 4">
+                </div>
+            </div>
+            <button class="calc-btn" onclick="calculate('pythagoras')">حل و رسم مثلث قائم‌الزاویه</button>
+        </div>
+
+        <!-- بخش ۵: هرون -->
+        <div id="heron" class="section">
+            <p class="hint">قضیه هرون مساحت هر مثلثی را تنها با داشتن اندازه سه ضلع آن بدون نیاز به ارتفاع محاسبه می‌کند.</p>
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>ضلع اول (a):</label>
+                    <input type="number" step="any" id="heron-a" placeholder="مثلاً 5">
+                </div>
+                <div class="input-group">
+                    <label>ضلع دوم (b):</label>
+                    <input type="number" step="any" id="heron-b" placeholder="مثلاً 6">
+                </div>
+                <div class="input-group">
+                    <label>ضلع سوم (c):</label>
+                    <input type="number" step="any" id="heron-c" placeholder="مثلاً 7">
+                </div>
+            </div>
+            <button class="calc-btn" onclick="calculate('heron')">محاسبه مساحت و رسم مثلث</button>
+        </div>
+
+        <!-- بخش نمایش پاسخ و بوم گرافیکی -->
+        <div id="result-box" class="result-box">
+            <div id="result-layout" class="result-layout">
+                <div>
+                    <div class="result-title">⚛️ نتیجه و مراحل حل مسئله:</div>
+                    <div id="result-content" class="result-content"></div>
+                </div>
+                <div id="canvas-container" class="canvas-card" style="display: none;">
+                    <canvas id="math-canvas" width="320" height="240"></canvas>
+                    <div id="canvas-caption" class="canvas-caption">ترسیم هندسی</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        طراحی و برنامه‌نویسی با پایتون • ویژه <span>دبیرستان انرژی اتمی بندرعباس</span>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
