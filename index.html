@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آزمایشگاه ریاضی | دبیرستان انرژی اتمی بندرعباس</title>
+    <style>
+        :root {
+            --bg-grad: radial-gradient(circle at top right, #0c2442 0%, #071324 55%, #030914 100%);
+            --glass: rgba(15, 32, 60, 0.72);
+            --glass-border: rgba(56, 189, 248, 0.28);
+            --atomic-blue: #00d2ff;
+            --atomic-gold: #fbbf24;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #34d399;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, 'Segoe UI', sans-serif; }
+        body { background: var(--bg-grad); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 25px 15px; overflow-x: hidden; position: relative; }
+        body::before { content: ""; position: fixed; inset: 0; background-image: linear-gradient(rgba(0, 210, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 210, 255, 0.05) 1px, transparent 1px); background-size: 35px 35px; z-index: -2; }
+        .orb { position: fixed; border-radius: 50%; filter: blur(100px); z-index: -1; animation: pulseOrb 9s infinite alternate ease-in-out; }
+        .orb-1 { width: 350px; height: 350px; background: rgba(0, 210, 255, 0.18); top: -60px; right: -40px; }
+        .orb-2 { width: 320px; height: 320px; background: rgba(251, 191, 36, 0.12); bottom: -60px; left: -40px; animation-delay: 2s; }
+        @keyframes pulseOrb { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(1.15); opacity: 1; } }
+        .school-header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 24px; }
+        .logo-wrapper { width: 96px; height: 96px; background: linear-gradient(145deg, rgba(0, 210, 255, 0.15), rgba(251, 191, 36, 0.1)); border: 2px solid rgba(0, 210, 255, 0.45); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; box-shadow: 0 0 30px rgba(0, 210, 255, 0.3); }
+        .atomic-orbit { transform-origin: 50px 50px; animation: spinSlow 14s linear infinite; }
+        .atomic-orbit-2 { transform-origin: 50px 50px; animation: spinSlowReverse 18s linear infinite; }
+        @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes spinSlowReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+        .school-badge { background: rgba(251, 191, 36, 0.15); border: 1px solid rgba(251, 191, 36, 0.45); color: var(--atomic-gold); padding: 5px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; margin-bottom: 8px; }
+        .school-header h1 { font-size: 1.75rem; font-weight: 800; background: linear-gradient(to left, #ffffff, #38bdf8, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 5px; }
+        .school-header p { color: var(--text-muted); font-size: 0.9rem; }
+        .container { width: 100%; max-width: 900px; background: var(--glass); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 24px; padding: 26px; box-shadow: 0 25px 55px rgba(0, 0, 0, 0.6); }
+        .tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 18px; }
+        .tab-btn { background: rgba(7, 19, 36, 0.75); border: 1px solid rgba(56, 189, 248, 0.25); color: var(--text); padding: 10px 16px; border-radius: 14px; cursor: pointer; font-size: 0.9rem; transition: all 0.25s ease; }
+        .tab-btn:hover { border-color: var(--atomic-blue); transform: translateY(-2px); }
+        .tab-btn.active { background: linear-gradient(135deg, #0284c7, #0369a1); border-color: var(--atomic-gold); box-shadow: 0 6px 20px rgba(2, 132, 199, 0.45); font-weight: 700; color: #fff; }
+        .section { display: none; }
+        .section.active { display: block; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 15px; margin-bottom: 20px; }
+        .input-group { display: flex; flex-direction: column; gap: 6px; }
+        label { font-size: 0.88rem; color: #cbd5e1; }
+        input, select { background: rgba(4, 12, 24, 0.85); border: 1px solid rgba(56, 189, 248, 0.35); color: #fff; padding: 12px 14px; border-radius: 12px; font-size: 1rem; outline: none; }
+        input:focus, select:focus { border-color: var(--atomic-gold); }
+        .ltr-input { direction: ltr; text-align: left; font-family: monospace; font-size: 1.1rem; }
+        .calc-btn { width: 100%; background: linear-gradient(135deg, #00d2ff, #0284c7); color: #040d1a; font-weight: 800; font-size: 1.02rem; border: 1px solid rgba(255,255,255,0.3); padding: 14px; border-radius: 14px; cursor: pointer; transition: all 0.3s ease; }
+        .calc-btn:hover { background: linear-gradient(135deg, #38bdf8, #fbbf24); transform: translateY(-2px); }
+        .result-box { margin-top: 22px; background: rgba(4, 12, 24, 0.92); border: 1px solid rgba(251, 191, 36, 0.45); border-radius: 16px; padding: 20px; display: none; }
+        .result-layout { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center; }
+        .result-layout.with-canvas { grid-template-columns: 1.25fr 1fr; }
+        @media (max-width: 720px) { .result-layout.with-canvas { grid-template-columns: 1fr; } }
+        .result-title { color: var(--atomic-gold); font-weight: 700; margin-bottom: 10px; font-size: 1.02rem; }
+        .result-content { line-height: 2; font-size: 0.95rem; white-space: pre-line; }
+        .canvas-card { background: rgba(7, 20, 38, 0.95); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .canvas-caption { font-size: 0.8rem; color: var(--atomic-blue); margin-top: 8px; font-weight: 600; }
+        canvas { max-width: 100%; border-radius: 8px; }
+        .badge { display: inline-block; background: rgba(52, 211, 153, 0.15); border: 1px solid rgba(52, 211, 153, 0.35); color: var(--success); padding: 2px 12px; border-radius: 8px; font-weight: 700; margin: 2px 0; }
+        .hint { font-size: 0.83rem; color: var(--text-muted); margin-bottom: 12px; }
+        footer { margin-top: 24px; text-align: center; color: var(--text-muted); font-size: 0.84rem; }
+        footer span { color: var(--atomic-gold); font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <header class="school-header">
+        <div class="logo-wrapper" title="دبیرستان انرژی اتمی بندرعباس">
+            <svg width="74" height="74" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="45" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4 3"/>
+                <g class="atomic-orbit"><ellipse cx="50" cy="50" rx="38" ry="14" transform="rotate(30 50 50)" stroke="#00d2ff" stroke-width="2.2"/><circle cx="83" cy="69" r="3.2" fill="#fbbf24"/></g>
+                <g class="atomic-orbit-2"><ellipse cx="50" cy="50" rx="38" ry="14" transform="rotate(-30 50 50)" stroke="#38bdf8" stroke-width="2.2"/><circle cx="17" cy="69" r="3.2" fill="#00d2ff"/></g>
+                <ellipse cx="50" cy="50" rx="38" ry="14" transform="rotate(90 50 50)" stroke="#7dd3fc" stroke-width="1.8" stroke-opacity="0.8"/>
+                <circle cx="50" cy="50" r="13" fill="url(#coreGrad)" stroke="#fbbf24" stroke-width="1.5"/>
+                <text x="50" y="55" text-anchor="middle" fill="#071324" font-size="16" font-weight="900" font-family="serif">π</text>
+                <defs><linearGradient id="coreGrad" x1="37" y1="37" x2="63" y2="63" gradientUnits="userSpaceOnUse"><stop stop-color="#fbbf24"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
+            </svg>
+        </div>
+        <div class="school-badge">⚛️ دبیرستان دوره اول انرژی اتمی بندرعباس</div>
+        <h1>سامانه هوشمند محاسبات و رسم ریاضی پایه هشتم</h1>
+        <p>پروژه پژوهشی درس ریاضی • هندسه، جبر، نظریه اعداد و قضایای مثلث</p>
+    </header>
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('geometry', this)">📐 هندسه (مساحت و حجم)</button>
+            <button class="tab-btn" onclick="switchTab('algebra', this)">🔤 ساده‌سازی جبری</button>
+            <button class="tab-btn" onclick="switchTab('gcd_lcm', this)">🔢 ب.م.م و ک.م.م</button>
+            <button class="tab-btn" onclick="switchTab('pythagoras', this)">📏 قضیه فیثاغورس</button>
+            <button class="tab-btn" onclick="switchTab('heron', this)">🔺 قضیه هرون</button>
+        </div>
+        <div id="geometry" class="section active">
+            <div class="input-group" style="margin-bottom: 18px;">
+                <label>شکل هندسی یا حجم مورد نظر را انتخاب کنید:</label>
+                <select id="shape-select" onchange="renderShapeInputs()">
+                    <optgroup label="اشکال دو بعدی (مساحت و محیط)">
+                        <option value="square">مربع</option><option value="rectangle">مستطیل</option><option value="triangle">مثلث (با قاعده و ارتفاع)</option><option value="circle">دایره</option><option value="trapezoid">ذوزنقه</option><option value="rhombus">لوزی</option>
+                    </optgroup>
+                    <optgroup label="احجام سه بعدی (حجم و مساحت کل)">
+                        <option value="cube">مکعب</option><option value="cuboid">مکعب مستطیل</option><option value="cylinder">استوانه</option><option value="sphere">کره</option>
+                    </optgroup>
+                </select>
+            </div>
+            <div id="shape-inputs" class="form-grid"></div>
+            <button class="calc-btn" onclick="calculate('geometry')">محاسبه و رسم شکل هندسی</button>
+        </div>
+        <div id="algebra" class="section">
+            <p class="hint">مثال: 3x + 2y - x + 5y یا 2*(3x - 4) + 5x</p>
+            <div class="input-group" style="margin-bottom: 18px;"><label>عبارت جبری را وارد کنید:</label><input type="text" id="alg-expr" class="ltr-input" placeholder="مثال: 4a - 2b + 3a + 7b - 5"></div>
+            <button class="calc-btn" onclick="calculate('algebra')">ساده و مرتب کن</button>
+        </div>
+        <div id="gcd_lcm" class="section">
+            <div class="form-grid">
+                <div class="input-group"><label>عدد اول (طبیعی):</label><input type="number" id="num1" placeholder="مثلاً 24"></div>
+                <div class="input-group"><label>عدد دوم (طبیعی):</label><input type="number" id="num2" placeholder="مثلاً 36"></div>
+            </div>
+            <button class="calc-btn" onclick="calculate('gcd_lcm')">محاسبه ب.م.م و ک.م.م</button>
+        </div>
+        <div id="pythagoras" class="section">
+            <div class="input-group" style="margin-bottom: 15px;">
+                <label>کدام ضلع مجهول است؟</label>
+                <select id="pyth-mode" onchange="updatePythLabels()"><option value="hypotenuse">محاسبه وتر (با داشتن دو ضلع قائمه)</option><option value="leg">محاسبه یکی از اضلاع قائمه (با داشتن وتر و ضلع دیگر)</option></select>
+            </div>
+            <div class="form-grid">
+                <div class="input-group"><label id="pyth-lbl-1">ضلع قائمه اول (a):</label><input type="number" step="any" id="pyth-a" placeholder="مثلاً 3"></div>
+                <div class="input-group"><label id="pyth-lbl-2">ضلع قائمه دوم (b):</label><input type="number" step="any" id="pyth-b" placeholder="مثلاً 4"></div>
+            </div>
+            <button class="calc-btn" onclick="calculate('pythagoras')">حل و رسم مثلث قائم‌الزاویه</button>
+        </div>
+        <div id="heron" class="section">
+            <p class="hint">محاسبه مساحت مثلث فقط با اندازه سه ضلع آن بدون نیاز به ارتفاع:</p>
+            <div class="form-grid">
+                <div class="input-group"><label>ضلع اول (a):</label><input type="number" step="any" id="heron-a" placeholder="مثلاً 5"></div>
+                <div class="input-group"><label>ضلع دوم (b):</label><input type="number" step="any" id="heron-b" placeholder="مثلاً 6"></div>
+                <div class="input-group"><label>ضلع سوم (c):</label><input type="number" step="any" id="heron-c" placeholder="مثلاً 7"></div>
+            </div>
+            <button class="calc-btn" onclick="calculate('heron')">محاسبه مساحت و رسم مثلث</button>
+        </div>
+        <div id="result-box" class="result-box">
+            <div id="result-layout" class="result-layout">
+                <div><div class="result-title">⚛️ نتیجه و مراحل حل مسئله:</div><div id="result-content" class="result-content"></div></div>
+                <div id="canvas-container" class="canvas-card" style="display: none;"><canvas id="math-canvas" width="320" height="240"></canvas><div id="canvas-caption" class="canvas-caption">ترسیم هندسی</div></div>
+            </div>
+        </div>
+    </div>
+    <footer>طراحی و برنامه‌نویسی • ویژه <span>دبیرستان انرژی اتمی بندرعباس</span></footer>
+    <script>
+        const shapeFields = {
+            square: [{id: 'a', label: 'طول ضلع مربع:'}],
+            rectangle: [{id: 'l', label: 'طول مستطیل:'}, {id: 'w', label: 'عرض مستطیل:'}],
+            triangle: [{id: 'b', label: 'قاعده مثلث:'}, {id: 'h', label: 'ارتفاع مثلث:'}, {id: 's1', label: 'ضلع دوم (برای محیط):'}, {id: 's2', label: 'ضلع سوم (برای محیط):'}],
+            circle: [{id: 'r', label: 'شعاع دایره (r):'}],
+            trapezoid: [{id: 'b1', label: 'قاعده کوچک:'}, {id: 'b2', label: 'قاعده بزرگ:'}, {id: 'h', label: 'ارتفاع:'}, {id: 's1', label: 'ساق اول (اختیاری):'}, {id: 's2', label: 'ساق دوم (اختیاری):'}],
+            rhombus: [{id: 'd1', label: 'قطر بزرگ:'}, {id: 'd2', label: 'قطر کوچک:'}, {id: 'a', label: 'طول یک ضلع (برای محیط):'}],
+            cube: [{id: 'a', label: 'طول یال مکعب:'}],
+            cuboid: [{id: 'l', label: 'طول:'}, {id: 'w', label: 'عرض:'}, {id: 'h', label: 'ارتفاع:'}],
+            cylinder: [{id: 'r', label: 'شعاع قاعده (r):'}, {id: 'h', label: 'ارتفاع استوانه (h):'}],
+            sphere: [{id: 'r', label: 'شعاع کره (r):'}]
+        };
+        function renderShapeInputs() {
+            const shape = document.getElementById('shape-select').value;
+            const container = document.getElementById('shape-inputs');
+            container.innerHTML = '';
+            shapeFields[shape].forEach(f => { container.innerHTML += `<div class="input-group"><label>${f.label}</label><input type="number" step="any" id="shp-${f.id}" placeholder="عدد وارد کنید"></div>`; });
+        }
+        function updatePythLabels() {
+            const mode = document.getElementById('pyth-mode').value;
+            document.getElementById('pyth-lbl-1').innerText = mode === 'hypotenuse' ? 'ضلع قائمه اول (a):' : 'اندازه وتر (c):';
+            document.getElementById('pyth-lbl-2').innerText = mode === 'hypotenuse' ? 'ضلع قائمه دوم (b):' : 'ضلع قائمه معلوم (a):';
+        }
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+            document.getElementById('result-box').style.display = 'none';
+        }
+        function primeFactorsStr(n) {
+            if (n <= 1) return String(n);
+            const factors = {}; let d = 2, temp = n;
+            while (d * d <= temp) { while (temp % d === 0) { factors[d] = (factors[d] || 0) + 1; temp = Math.floor(temp / d); } d++; }
+            if (temp > 1) factors[temp] = (factors[temp] || 0) + 1;
+            return Object.entries(factors).map(([k, v]) => v > 1 ? `${k}^${v}` : `${k}`).join(' × ');
+        }
+        function gcd(a, b) { while (b !== 0) { [a, b] = [b, a % b]; } return a; }
+        function simplifyAlgebra(rawExpr) {
+            let s = rawExpr.replace(/\s+/g, '').replace(/−/g, '-').replace(/×/g, '*').replace(/\^/g, '**');
+            if (!s) return null;
+            const parenRegex = /([+-]?\d*\.?\d*)\*?\(([^()]+)\)/;
+            while (parenRegex.test(s)) {
+                s = s.replace(parenRegex, (_, coefStr, inner) => {
+                    let mult = (coefStr === '' || coefStr === '+') ? 1 : (coefStr === '-' ? -1 : parseFloat(coefStr));
+                    const innerTerms = inner.match(/[+-]?[^+-]+/g) || [];
+                    const parts = [];
+                    for (const it of innerTerms) {
+                        const tm = it.match(/^([+-]?\d*\.?\d*)\*?([a-zA-Z0-9\*]*)$/);
+                        if (!tm) throw new Error('invalid');
+                        let cVal = (tm[1] === '' || tm[1] === '+') ? 1 : (tm[1] === '-' ? -1 : parseFloat(tm[1]));
+                        let newC = mult * cVal; if (newC === 0) continue;
+                        let sign = newC > 0 ? '+' : '';
+                        let cFmt = Number.isInteger(newC) ? String(newC) : String(Number(newC.toFixed(4)));
+                        if (tm[2]) { if (cFmt === '1') cFmt = ''; else if (cFmt === '-1') cFmt = '-'; parts.push(cFmt === '' || cFmt === '-' ? `${sign}${cFmt}${tm[2]}` : `${sign}${cFmt}*${tm[2]}`); }
+                        else parts.push(`${sign}${cFmt}`);
+                    }
+                    return parts.length ? parts.join('') : '+0';
+                });
+            }
+            const terms = s.match(/[+-]?[^+-]+/g) || [];
+            const likeTerms = {};
+            for (const t of terms) {
+                const m = t.match(/^([+-]?\d*\.?\d*)\*?([a-zA-Z][a-zA-Z0-9\*]*)?$/);
+                if (!m || ((m[1] === '' || m[1] === '+' || m[1] === '-') && !m[2])) throw new Error('invalid');
+                let coef = (m[1] === '' || m[1] === '+') ? 1 : (m[1] === '-' ? -1 : parseFloat(m[1]));
+                let varPart = m[2] ? m[2].split('*').sort().join('*') : '';
+                likeTerms[varPart] = (likeTerms[varPart] || 0) + coef;
+            }
+            const sortedVars = Object.keys(likeTerms).filter(k => k !== '').sort();
+            if ('' in likeTerms) sortedVars.push('');
+            const resParts = [];
+            for (const v of sortedVars) {
+                const val = likeTerms[v]; if (Math.abs(val) < 1e-9) continue;
+                const valFmt = Number.isInteger(val) ? String(val) : String(Number(val.toFixed(4)));
+                const dispVar = v.replace(/\*\*/g, '^').replace(/\*/g, '');
+                let part = v === '' ? valFmt : (valFmt === '1' ? dispVar : (valFmt === '-1' ? `-${dispVar}` : `${valFmt}${dispVar}`));
+                if (!resParts.length) resParts.push(part);
+                else resParts.push(part.startsWith('-') ? ` - ${part.slice(1)}` : ` + ${part}`);
+            }
+            return resParts.length ? resParts.join('') : '0';
+        }
+        function drawLabel(ctx, text, x, y, color = '#fbbf24') {
+            ctx.save(); ctx.font = 'bold 12px Tahoma, sans-serif'; ctx.fillStyle = 'rgba(4, 12, 24, 0.85)';
+            const w = ctx.measureText(text).width + 10; ctx.fillRect(x - w/2, y - 10, w, 18);
+            ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, x, y); ctx.restore();
+        }
+        function drawGraphic(drawData) {
+            const container = document.getElementById('canvas-container'), layout = document.getElementById('result-layout');
+            if (!drawData) { container.style.display = 'none'; layout.classList.remove('with-canvas'); return; }
+            container.style.display = 'flex'; layout.classList.add('with-canvas');
+            document.getElementById('canvas-caption').innerText = drawData.caption || 'ترسیم هندسی';
+            const canvas = document.getElementById('math-canvas'), ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height;
+            ctx.clearRect(0, 0, W, H);
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)'; ctx.lineWidth = 1;
+            for (let x = 20; x < W; x += 20) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+            for (let y = 20; y < H; y += 20) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+            ctx.strokeStyle = '#00d2ff'; ctx.fillStyle = 'rgba(0, 210, 255, 0.16)'; ctx.lineWidth = 2.5; ctx.lineJoin = 'round';
+            const kind = drawData.kind, p = drawData.params;
+            if (kind === 'square') {
+                const s = 120, x = (W - s)/2, y = (H - s)/2;
+                ctx.beginPath(); ctx.rect(x, y, s, s); ctx.fill(); ctx.stroke();
+                drawLabel(ctx, `a = ${p.a}`, x + s/2, y + s + 16); drawLabel(ctx, `a = ${p.a}`, x - 28, y + s/2);
+            } else if (kind === 'rectangle') {
+                const ratio = Math.min(Math.max(p.l / (p.w || 1), 0.4), 2.4);
+                let rw = 160, rh = 160 / ratio; if (rh > 130) { rh = 130; rw = rh * ratio; }
+                const x = (W - rw)/2, y = (H - rh)/2;
+                ctx.beginPath(); ctx.rect(x, y, rw, rh); ctx.fill(); ctx.stroke();
+                drawLabel(ctx, `طول = ${p.l}`, x + rw/2, y + rh + 16); drawLabel(ctx, `عرض = ${p.w}`, x - 34, y + rh/2);
+            } else if (kind === 'triangle') {
+                const x1 = 70, y1 = 185, x2 = 250, y2 = 185, x3 = 155, y3 = 55;
+                ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.lineTo(x3, y3); ctx.closePath(); ctx.fill(); ctx.stroke();
+                ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = '#fbbf24'; ctx.beginPath(); ctx.moveTo(x3, y3); ctx.lineTo(x3, y1); ctx.stroke(); ctx.restore();
+                drawLabel(ctx, `قاعده = ${p.b}`, (x1+x2)/2, y1 + 16); drawLabel(ctx, `h = ${p.h}`, x3 + 28, (y3+y1)/2, '#34d399');
+            } else if (kind === 'circle') {
+                const r = 72, cx = W/2, cy = H/2;
+                ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                ctx.strokeStyle = '#fbbf24'; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + r, cy); ctx.stroke();
+                drawLabel(ctx, `r = ${p.r}`, cx + r/2, cy - 14);
+            } else if (kind === 'trapezoid') {
+                const topW = 90, botW = 180, h = 105, yTop = 65, yBot = yTop + h;
+                ctx.beginPath(); ctx.moveTo(W/2 - topW/2, yTop); ctx.lineTo(W/2 + topW/2, yTop); ctx.lineTo(W/2 + botW/2, yBot); ctx.lineTo(W/2 - botW/2, yBot); ctx.closePath(); ctx.fill(); ctx.stroke();
+                ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = '#fbbf24'; ctx.beginPath(); ctx.moveTo(W/2 - topW/2, yTop); ctx.lineTo(W/2 - topW/2, yBot); ctx.stroke(); ctx.restore();
+                drawLabel(ctx, `b1 = ${p.b1}`, W/2, yTop - 14); drawLabel(ctx, `b2 = ${p.b2}`, W/2, yBot + 16); drawLabel(ctx, `h = ${p.h}`, W/2 - topW/2 - 26, (yTop+yBot)/2, '#34d399');
+            } else if (kind === 'rhombus') {
+                const cx = W/2, cy = H/2, dx = 85, dy = 55;
+                ctx.beginPath(); ctx.moveTo(cx, cy - dy); ctx.lineTo(cx + dx, cy); ctx.lineTo(cx, cy + dy); ctx.lineTo(cx - dx, cy); ctx.closePath(); ctx.fill(); ctx.stroke();
+                ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = '#fbbf24'; ctx.beginPath(); ctx.moveTo(cx - dx, cy); ctx.lineTo(cx + dx, cy); ctx.moveTo(cx, cy - dy); ctx.lineTo(cx, cy + dy); ctx.stroke(); ctx.restore();
+                drawLabel(ctx, `d1 = ${p.d1}`, cx + 38, cy - 12); drawLabel(ctx, `d2 = ${p.d2}`, cx - 32, cy + 24, '#34d399');
+            } else if (kind === 'cube' || kind === 'cuboid') {
+                const w = kind === 'cube' ? 95 : 125, h = kind === 'cube' ? 95 : 80, d = 35;
+                const x = (W - w - d)/2 + 10, y = (H - h + d)/2 - 10;
+                ctx.beginPath(); ctx.rect(x, y, w, h); ctx.fill(); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x+d, y-d); ctx.lineTo(x+w+d, y-d); ctx.lineTo(x+w+d, y+h-d); ctx.lineTo(x+w, y+h); ctx.moveTo(x+w, y); ctx.lineTo(x+w+d, y-d); ctx.stroke();
+                if (kind === 'cube') drawLabel(ctx, `a = ${p.a}`, x + w/2, y + h + 16);
+                else { drawLabel(ctx, `طول=${p.l}`, x + w/2, y + h + 16); drawLabel(ctx, `ارتفاع=${p.h}`, x - 34, y + h/2, '#34d399'); drawLabel(ctx, `عرض=${p.w}`, x + w + d + 20, y + h/2 - d/2, '#38bdf8'); }
+            } else if (kind === 'cylinder') {
+                const cx = W/2, topY = 55, botY = 180, rx = 58, ry = 18;
+                ctx.beginPath(); ctx.ellipse(cx, topY, rx, ry, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(cx - rx, topY); ctx.lineTo(cx - rx, botY); ctx.ellipse(cx, botY, rx, ry, 0, Math.PI, 0, true); ctx.lineTo(cx + rx, topY); ctx.stroke();
+                ctx.strokeStyle = '#fbbf24'; ctx.beginPath(); ctx.moveTo(cx, topY); ctx.lineTo(cx + rx, topY); ctx.stroke();
+                drawLabel(ctx, `r = ${p.r}`, cx + rx/2, topY - 16); drawLabel(ctx, `h = ${p.h}`, cx - rx - 28, (topY+botY)/2, '#34d399');
+            } else if (kind === 'sphere') {
+                const cx = W/2, cy = H/2, r = 72;
+                ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+                ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = '#38bdf8'; ctx.beginPath(); ctx.ellipse(cx, cy, r, 22, 0, 0, Math.PI*2); ctx.stroke(); ctx.restore();
+                ctx.strokeStyle = '#fbbf24'; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + r, cy); ctx.stroke();
+                drawLabel(ctx, `r = ${p.r}`, cx + r/2, cy - 15);
+            } else if (kind === 'pythagoras') {
+                const maxLeg = Math.max(p.a, p.b), scale = 125 / maxLeg;
+                const drawW = Math.max(p.b * scale, 55), drawH = Math.max(p.a * scale, 55);
+                const x0 = 85, y0 = 185, x1 = x0 + drawW, y1 = y0, x2 = x0, y2 = y0 - drawH;
+                ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.lineTo(x2, y2); ctx.closePath(); ctx.fill(); ctx.stroke();
+                ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; ctx.strokeRect(x0, y0 - 16, 16, 16);
+                drawLabel(ctx, `a = ${p.a}`, x0 - 30, (y0 + y2)/2, '#38bdf8'); drawLabel(ctx, `b = ${p.b}`, (x0 + x1)/2, y0 + 18, '#38bdf8'); drawLabel(ctx, `وتر c = ${p.c}`, (x1 + x2)/2 + 28, (y1 + y2)/2 - 10, '#34d399');
+            } else if (kind === 'heron') {
+                const sides = [p.a, p.b, p.c].sort((x, y) => y - x);
+                const base = sides[0], s1 = sides[1], s2 = sides[2];
+                const cosA = (base*base + s1*s1 - s2*s2) / (2 * base * s1);
+                const sinA = Math.sqrt(Math.max(0, 1 - cosA*cosA));
+                const rawX = s1 * cosA, rawY = s1 * sinA;
+                const minX = Math.min(0, rawX), maxX = Math.max(base, rawX);
+                const spanX = maxX - minX, spanY = Math.max(rawY, 0.1);
+                const scale = Math.min(190 / spanX, 125 / spanY);
+                const offsetX = (W - spanX * scale) / 2 - minX * scale, baseY = 185;
+                const pA = { x: offsetX, y: baseY }, pB = { x: offsetX + base * scale, y: baseY }, pC = { x: offsetX + rawX * scale, y: baseY - rawY * scale };
+                ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.lineTo(pC.x, pC.y); ctx.closePath(); ctx.fill(); ctx.stroke();
+                drawLabel(ctx, `${base}`, (pA.x + pB.x)/2, baseY + 16, '#fbbf24'); drawLabel(ctx, `${s1}`, (pA.x + pC.x)/2 - 22, (pA.y + pC.y)/2 - 6, '#38bdf8'); drawLabel(ctx, `${s2}`, (pB.x + pC.x)/2 + 22, (pB.y + pC.y)/2 - 6, '#34d399');
+            }
+        }
+        function showOutput(text, drawObj = null) { document.getElementById('result-content').innerHTML = text; drawGraphic(drawObj); document.getElementById('result-box').style.display = 'block'; }
+        function calculate(type) {
+            const r3 = n => Number(n.toFixed(3)), r4 = n => Number(n.toFixed(4)), pi = 3.14159;
+            try {
+                if (type === 'geometry') {
+                    const s = document.getElementById('shape-select').value, p = {};
+                    shapeFields[s].forEach(f => p[f.id] = parseFloat(document.getElementById('shp-' + f.id).value) || 0);
+                    if (s === 'square') { if (p.a <= 0) return showOutput('⚠️ طول ضلع باید بزرگ‌تر از صفر باشد.'); showOutput(`🔹 فرمول مساحت: ضلع × ضلع = ${p.a} × ${p.a}\n✅ مساحت مربع: <span class='badge'>${r3(p.a*p.a)}</span>\n🔹 فرمول محیط: ۴ × ضلع\n✅ محیط مربع: <span class='badge'>${r3(4*p.a)}</span>`, {kind: 'square', params: p, caption: `رسم مربع به ضلع ${p.a}`}); }
+                    else if (s === 'rectangle') { if (p.l <= 0 || p.w <= 0) return showOutput('⚠️ طول و عرض باید بزرگ‌تر از صفر باشند.'); showOutput(`🔹 فرمول مساحت: طول × عرض = ${p.l} × ${p.w}\n✅ مساحت مستطیل: <span class='badge'>${r3(p.l*p.w)}</span>\n🔹 فرمول محیط: (طول + عرض) × ۲\n✅ محیط مستطیل: <span class='badge'>${r3(2*(p.l+p.w))}</span>`, {kind: 'rectangle', params: p, caption: `رسم مستطیل (${p.l} × ${p.w})`}); }
+                    else if (s === 'triangle') { if (p.b <= 0 || p.h <= 0) return showOutput('⚠️ قاعده و ارتفاع باید مثبت باشند.'); const perim = (p.s1 > 0 && p.s2 > 0) ? r3(p.b + p.s1 + p.s2) : 'وارد نشده'; showOutput(`🔹 فرمول مساحت: (قاعده × ارتفاع) ÷ ۲\n✅ مساحت مثلث: <span class='badge'>${r3(0.5*p.b*p.h)}</span>\n✅ محیط مثلث: <span class='badge'>${perim}</span>`, {kind: 'triangle', params: p, caption: `مثلث با قاعده ${p.b} و ارتفاع ${p.h}`}); }
+                    else if (s === 'circle') { if (p.r <= 0) return showOutput('⚠️ شعاع دایره باید مثبت باشد.'); showOutput(`🔹 فرمول مساحت: π × r² (با π ≈ 3.14)\n✅ مساحت دایره: <span class='badge'>${r3(pi*p.r*p.r)}</span> (یا ${r3(p.r*p.r)}π)\n🔹 فرمول محیط: ۲ × π × r\n✅ محیط دایره: <span class='badge'>${r3(2*pi*p.r)}</span> (یا ${r3(2*p.r)}π)`, {kind: 'circle', params: p, caption: `رسم دایره به شعاع ${p.r}`}); }
+                    else if (s === 'trapezoid') { if (p.b1 <= 0 || p.b2 <= 0 || p.h <= 0) return showOutput('⚠️ قاعده‌ها و ارتفاع باید مثبت باشند.'); const perim = (p.s1 > 0 && p.s2 > 0) ? r3(p.b1 + p.b2 + p.s1 + p.s2) : 'ساق‌ها وارد نشده‌اند'; showOutput(`🔹 فرمول مساحت: [(قاعده کوچک + قاعده بزرگ) × ارتفاع] ÷ ۲\n✅ مساحت ذوزنقه: <span class='badge'>${r3(((p.b1+p.b2)*p.h)/2)}</span>\n✅ محیط ذوزنقه: <span class='badge'>${perim}</span>`, {kind: 'trapezoid', params: p, caption: 'رسم شماتیک ذوزنقه'}); }
+                    else if (s === 'rhombus') { if (p.d1 <= 0 || p.d2 <= 0) return showOutput('⚠️ اندازه قطرها باید مثبت باشد.'); showOutput(`🔹 فرمول مساحت: (قطر بزرگ × قطر کوچک) ÷ ۲\n✅ مساحت لوزی: <span class='badge'>${r3((p.d1*p.d2)/2)}</span>\n✅ محیط لوزی (۴ × ضلع): <span class='badge'>${r3(4*p.a)}</span>`, {kind: 'rhombus', params: p, caption: 'رسم لوزی و قطرهای عمود بر هم'}); }
+                    else if (s === 'cube') { if (p.a <= 0) return showOutput('⚠️ طول یال مکعب باید مثبت باشد.'); showOutput(`🔹 فرمول حجم: یال × یال × یال (a³)\n✅ حجم مکعب: <span class='badge'>${r3(p.a**3)}</span>\n🔹 مساحت کل (۶ × a²): <span class='badge'>${r3(6*(p.a**2))}</span>`, {kind: 'cube', params: p, caption: `نمای سه‌بعدی مکعب به یال ${p.a}`}); }
+                    else if (s === 'cuboid') { if (p.l <= 0 || p.w <= 0 || p.h <= 0) return showOutput('⚠️ ابعاد مکعب مستطیل باید مثبت باشند.'); showOutput(`🔹 فرمول حجم: طول × عرض × ارتفاع\n✅ حجم مکعب مستطیل: <span class='badge'>${r3(p.l*p.w*p.h)}</span>\n🔹 مساحت کل: <span class='badge'>${r3(2*(p.l*p.w + p.l*p.h + p.w*p.h))}</span>`, {kind: 'cuboid', params: p, caption: 'نمای سه‌بعدی مکعب مستطیل'}); }
+                    else if (s === 'cylinder') { if (p.r <= 0 || p.h <= 0) return showOutput('⚠️ شعاع و ارتفاع باید مثبت باشند.'); const lat = 2 * pi * p.r * p.h; showOutput(`🔹 فرمول حجم: مساحت قاعده × ارتفاع (πr²h)\n✅ حجم استوانه: <span class='badge'>${r3(pi*(p.r**2)*p.h)}</span> (یا ${r3((p.r**2)*p.h)}π)\n🔹 مساحت جانبی: <span class='badge'>${r3(lat)}</span>\n🔹 مساحت کل: <span class='badge'>${r3(lat + 2*pi*(p.r**2))}</span>`, {kind: 'cylinder', params: p, caption: 'نمای سه‌بعدی استوانه'}); }
+                    else if (s === 'sphere') { if (p.r <= 0) return showOutput('⚠️ شعاع کره باید مثبت باشد.'); showOutput(`🔹 فرمول حجم: ⁴⁄₃ × π × r³\n✅ حجم کره: <span class='badge'>${r3((4/3)*pi*(p.r**3))}</span>\n🔹 مساحت رویه کره (4πr²): <span class='badge'>${r3(4*pi*(p.r**2))}</span>`, {kind: 'sphere', params: p, caption: `نمای کره به شعاع ${p.r}`}); }
+                } else if (type === 'algebra') {
+                    const raw = document.getElementById('alg-expr').value.trim(); if (!raw) return showOutput('⚠️ لطفاً یک عبارت جبری وارد کنید.');
+                    showOutput(`🔹 عبارت ورودی: <span dir='ltr'>${raw}</span>\n✅ شکل ساده و مرتب‌شده: <span class='badge' dir='ltr'>${simplifyAlgebra(raw)}</span>`);
+                } else if (type === 'gcd_lcm') {
+                    const n1 = parseInt(document.getElementById('num1').value), n2 = parseInt(document.getElementById('num2').value);
+                    if (!n1 || !n2 || n1 <= 0 || n2 <= 0) return showOutput('⚠️ لطفاً دو عدد طبیعی بزرگ‌تر از صفر وارد کنید.');
+                    const g = gcd(n1, n2), l = (n1 * n2) / g;
+                    showOutput(`🔸 تجزیه ${n1} به عوامل اول: <span dir='ltr'>${primeFactorsStr(n1)}</span>\n🔸 تجزیه ${n2} به عوامل اول: <span dir='ltr'>${primeFactorsStr(n2)}</span>\n\n✅ ب.م.م: <span class='badge'>${g}</span>\n✅ ک.م.م: <span class='badge'>${l}</span>`);
+                } else if (type === 'pythagoras') {
+                    const mode = document.getElementById('pyth-mode').value, v1 = parseFloat(document.getElementById('pyth-a').value), v2 = parseFloat(document.getElementById('pyth-b').value);
+                    if (!v1 || !v2 || v1 <= 0 || v2 <= 0) return showOutput('⚠️ لطفاً مقادیر مثبت وارد کنید.');
+                    if (mode === 'hypotenuse') { const cSq = v1*v1 + v2*v2, c = r3(Math.sqrt(cSq)); showOutput(`📐 فرمول: c² = a² + b²\n🔹 محاسبه: c² = ${v1}² + ${v2}² = ${r3(cSq)}\n✅ اندازه وتر (c): <span class='badge'>${c}</span> (یا √${r3(cSq)})`, {kind: 'pythagoras', params: {a: v1, b: v2, c: c}, caption: 'مثلث قائم‌الزاویه (قضیه فیثاغورس)'}); }
+                    else { if (v1 <= v2) return showOutput('❌ خطا: وتر باید بزرگ‌تر از ضلع قائمه باشد!'); const bSq = v1*v1 - v2*v2, b = r3(Math.sqrt(bSq)); showOutput(`📐 فرمول: b² = c² - a²\n🔹 محاسبه: b² = ${v1}² - ${v2}² = ${r3(bSq)}\n✅ اندازه ضلع مجهول (b): <span class='badge'>${b}</span> (یا √${r3(bSq)})`, {kind: 'pythagoras', params: {a: v2, b: b, c: v1}, caption: 'مثلث قائم‌الزاویه (قضیه فیثاغورس)'}); }
+                } else if (type === 'heron') {
+                    const a = parseFloat(document.getElementById('heron-a').value), b = parseFloat(document.getElementById('heron-b').value), c = parseFloat(document.getElementById('heron-c').value);
+                    if (!a || !b || !c || a <= 0 || b <= 0 || c <= 0) return showOutput('⚠️ لطفاً اندازه هر سه ضلع را مثبت وارد کنید.');
+                    if (a + b <= c || a + c <= b || b + c <= a) return showOutput('❌ خطای هندسی: با این سه عدد مثلث تشکیل نمی‌شود!');
+                    const s = (a + b + c) / 2, area = Math.sqrt(s * (s - a) * (s - b) * (s - c));
+                    showOutput(`🔹 گام اول (نصف محیط): s = (${a} + ${b} + ${c}) ÷ 2 = ${s}\n🔹 گام دوم (فرمول هرون): √[s(s-a)(s-b)(s-c)]\n✅ مساحت مثلث: <span class='badge'>${r4(area)}</span>`, {kind: 'heron', params: {a, b, c}, caption: `رسم دقیق مثلث با اضلاع ${a}، ${b} و ${c}`});
+                }
+            } catch (e) { showOutput('⚠️ خطا در ورودی! لطفاً فرمت عبارت یا اعداد را بررسی کنید.'); }
+        }
+        renderShapeInputs();
+    </script>
+</body>
+</html>
