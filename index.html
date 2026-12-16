@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#071324">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>کاوشگر هوشمند ریاضی (۷ تا ۹ و تیزهوشان) | دبیرستان انرژی اتمی بندرعباس</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23071324' stroke='%23fbbf24' stroke-width='4'/%3E%3Cellipse cx='50' cy='50' rx='38' ry='14' transform='rotate(30 50 50)' fill='none' stroke='%2300d2ff' stroke-width='3'/%3E%3Cellipse cx='50' cy='50' rx='38' ry='14' transform='rotate(-30 50 50)' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3Cellipse cx='50' cy='50' rx='38' ry='14' transform='rotate(90 50 50)' fill='none' stroke='%237dd3fc' stroke-width='3'/%3E%3Ccircle cx='50' cy='50' r='14' fill='%23fbbf24'/%3E%3Ctext x='50' y='56' text-anchor='middle' fill='%23071324' font-size='18' font-weight='bold' font-family='serif'%3E%CF%80%3C/text%3E%3C/svg%3E">
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        :root[data-theme="dark"] {
+            --bg-main: #040b16;
+            --bg-grad: radial-gradient(circle at top right, #0d2847 0%, #061224 55%, #020710 100%);
+            --glass: rgba(13, 29, 54, 0.8);
+            --glass-card: rgba(7, 18, 36, 0.9);
+            --glass-border: rgba(56, 189, 248, 0.28);
+            --accent: #00d2ff;
+            --accent-2: #fbbf24;
+            --accent-purple: #c084fc;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --input-bg: rgba(3, 10, 22, 0.94);
+            --grid-line: rgba(0, 210, 255, 0.05);
+            --success: #34d399;
+            --danger: #f87171;
+            --shadow: 0 25px 55px rgba(0, 0, 0, 0.65);
+        }
+
+        :root[data-theme="light"] {
+            --bg-main: #f0f6fc;
+            --bg-grad: radial-gradient(circle at top right, #dbeafe 0%, #eff6ff 50%, #f8fafc 100%);
+            --glass: rgba(255, 255, 255, 0.9);
+            --glass-card: rgba(241, 245, 249, 0.96);
+            --glass-border: rgba(2, 132, 199, 0.25);
+            --accent: #0284c7;
+            --accent-2: #d97706;
+            --accent-purple: #7e22ce;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --input-bg: #ffffff;
+            --grid-line: rgba(2, 132, 199, 0.07);
+            --success: #059669;
+            --danger: #dc2626;
+            --shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+
+        body {
+            background: var(--bg-grad);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 16px 12px 42px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 32px 32px;
+            z-index: -2;
+        }
+
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            z-index: -1;
+            animation: pulseOrb 10s infinite alternate ease-in-out;
+        }
+        .orb-1 { width: 380px; height: 380px; background: rgba(0, 210, 255, 0.18); top: -80px; right: -50px; }
+        .orb-2 { width: 340px; height: 340px; background: rgba(251, 191, 36, 0.14); bottom: -80px; left: -50px; animation-delay: 2s; }
+        @keyframes pulseOrb { 0% { transform: scale(1); } 100% { transform: scale(1.15); } }
+
+        /* نوار بالا */
+        .top-bar {
+            width: 100%;
+            max-width: 1080px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: var(--glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            padding: 10px 16px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .xp-panel { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .rank-badge {
+            background: linear-gradient(135deg, var(--accent-2), #f59e0b);
+            color: #090d16;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.83rem;
+        }
+        .xp-bar-wrap { width: 110px; height: 10px; background: rgba(148, 163, 184, 0.25); border-radius: 10px; overflow: hidden; }
+        .xp-bar-fill { height: 100%; width: 10%; background: linear-gradient(90deg, var(--accent), var(--success)); transition: width 0.5s ease; }
+        .xp-text { font-size: 0.84rem; font-weight: 800; color: var(--accent); }
+
+        .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .theme-btn {
+            background: var(--glass-card);
+            border: 1px solid var(--glass-border);
+            color: var(--text);
+            padding: 7px 13px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.83rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .theme-btn:hover { border-color: var(--accent-2); transform: translateY(-1px); }
+        .install-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            border: none;
+            display: none;
+        }
+
+        /* هدر مدرسه */
+        .school-header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 20px; }
+        .logo-wrapper {
+            width: 90px; height: 90px;
+            background: linear-gradient(145deg, rgba(0, 210, 255, 0.16), rgba(251, 191, 36, 0.12));
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 10px;
+            box-shadow: 0 0 28px rgba(0, 210, 255, 0.28);
+        }
+        .atomic-orbit { transform-origin: 50px 50px; animation: spinSlow 14s linear infinite; }
+        .atomic-orbit-2 { transform-origin: 50px 50px; animation: spinSlowReverse 18s linear infinite; }
+        @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes spinSlowReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+        .school-badge {
+            background: rgba(251, 191, 36, 0.16);
+            border: 1px solid var(--accent-2);
+            color: var(--accent-2);
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .school-header h1 {
+            font-size: 1.75rem;
+            font-weight: 900;
+            background: linear-gradient(to left, var(--accent), var(--accent-purple), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .credits-pill {
+            background: var(--glass-card);
+            border: 1px solid var(--glass-border);
+            padding: 5px 16px;
+            border-radius: 14px;
+            font-size: 0.85rem;
+            color: var(--text);
+            margin-top: 4px;
+            font-weight: 600;
+        }
+        .credits-pill strong { color: var(--accent-2); }
+
+        /* کانتینر اصلی */
+        .container {
+            width: 100%;
+            max-width: 1080px;
+            background: var(--glass);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--glass-border);
+            border-radius: 26px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        /* ناوبری پایه‌ها */
+        .grade-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            justify-content: center;
+            margin-bottom: 18px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .grade-btn {
+            background: var(--glass-card);
+            border: 1px solid var(--glass-border);
+            color: var(--text);
+            padding: 10px 15px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.25s ease;
+        }
+        .grade-btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+        .grade-btn.active { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border-color: var(--accent-2); box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35); }
+        .grade-btn.gifted.active { background: linear-gradient(135deg, #7e22ce, #c026d3); border-color: #fde047; }
+        .grade-btn.game-tab.active { background: linear-gradient(135deg, #059669, #10b981); border-color: #fde047; }
+
+        /* زیرمنوی ابزارها */
+        .sub-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 18px;
+            background: var(--glass-card);
+            padding: 9px;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .sub-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            padding: 8px 13px;
+            border-radius: 11px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .sub-btn:hover { color: var(--text); background: rgba(56, 189, 248, 0.1); }
+        .sub-btn.active { background: rgba(0, 210, 255, 0.16); border-color: var(--accent); color: var(--accent); font-weight: 800; }
+
+        .grade-panel { display: none; animation: fadeIn 0.3s ease; }
+        .grade-panel.active { display: block; }
+        .tool-box { display: none; }
+        .tool-box.active { display: block; animation: fadeIn 0.25s ease; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 13px;
+            margin-bottom: 16px;
+        }
+
+        .input-group { display: flex; flex-direction: column; gap: 5px; }
+        label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
+
+        input, select {
+            background: var(--input-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text);
+            padding: 11px 13px;
+            border-radius: 12px;
+            font-size: 0.96rem;
+            outline: none;
+        }
+        input:focus, select:focus { border-color: var(--accent-2); box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.18); }
+        .ltr { direction: ltr; text-align: left; font-family: monospace; font-size: 1.05rem; }
+
+        .action-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent), #0284c7);
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.98rem;
+            border: none;
+            padding: 13px;
+            border-radius: 14px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.3);
+            transition: transform 0.2s ease;
+        }
+        .action-btn:hover { transform: translateY(-2px); }
+        .action-btn.purple { background: linear-gradient(135deg, #9333ea, #c026d3); }
+
+        /* باکس نتیجه و بوم سه‌بعدی */
+        .result-box {
+            margin-top: 20px;
+            background: var(--glass-card);
+            border: 1px solid var(--accent-2);
+            border-radius: 18px;
+            padding: 18px;
+            display: none;
+            animation: popIn 0.35s ease;
+        }
+        .result-layout { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: center; }
+        .result-layout.with-canvas { grid-template-columns: 1.2fr 1fr; }
+        @media (max-width: 768px) { .result-layout.with-canvas { grid-template-columns: 1fr; } }
+
+        .result-title { color: var(--accent-2); font-weight: 800; margin-bottom: 10px; font-size: 1rem; }
+        .result-content { line-height: 2; font-size: 0.94rem; white-space: pre-line; }
+
+        .canvas-card {
+            background: #040d1a;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            border-radius: 16px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        canvas { max-width: 100%; border-radius: 10px; cursor: grab; touch-action: none; }
+        canvas:active { cursor: grabbing; }
+        .canvas-hint { font-size: 0.78rem; color: #38bdf8; margin-top: 8px; font-weight: 600; text-align: center; }
+
+        .badge {
+            display: inline-block;
+            background: rgba(52, 211, 153, 0.16);
+            border: 1px solid rgba(52, 211, 153, 0.4);
+            color: var(--success);
+            padding: 2px 10px;
+            border-radius: 8px;
+            font-weight: 800;
+        }
+        .hint { font-size: 0.83rem; color: var(--text-muted); margin-bottom: 12px; }
+
+        /* بخش بازی و مسابقه */
+        .quiz-card { background: var(--glass-card); border: 1px solid var(--glass-border); border-radius: 18px; padding: 20px; text-align: center; }
+        .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+        .quiz-q { font-size: 1.12rem; font-weight: 800; margin: 16px 0; line-height: 1.8; }
+        .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 14px; }
+        .opt-btn {
+            background: var(--input-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text);
+            padding: 13px;
+            border-radius: 14px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .opt-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .opt-btn.correct { background: rgba(16, 185, 129, 0.25); border-color: var(--success); color: var(--success); }
+        .opt-btn.wrong { background: rgba(239, 68, 68, 0.25); border-color: var(--danger); color: var(--danger); }
+
+        /* فوتر رسمی */
+        footer {
+            margin-top: 26px;
+            text-align: center;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 14px 22px;
+            border-radius: 18px;
+            max-width: 1080px;
+            width: 100%;
+            box-shadow: var(--shadow);
+        }
+        footer p { font-size: 0.92rem; font-weight: 700; color: var(--text); }
+        footer span { color: var(--accent-2); }
+        footer small { display: block; margin-top: 4px; color: var(--text-muted); font-size: 0.82rem; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes popIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="top-bar">
+        <div class="xp-panel">
+            <span class="rank-badge" id="rank-title">🌱 کاوشگر مبتدی</span>
+            <div class="xp-bar-wrap"><div class="xp-bar-fill" id="xp-fill"></div></div>
+            <span class="xp-text" id="xp-display">0 XP</span>
+        </div>
+        <div class="top-actions">
+            <button class="theme-btn install-btn" id="install-app-btn" onclick="installPWA()">📲 نصب اپلیکیشن</button>
+            <button class="theme-btn" id="sound-toggle" onclick="toggleSound()">🔊 صدا: روشن</button>
+            <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">☀️ حالت روز</button>
+        </div>
+    </div>
+
+    <header class="school-header">
+        <div class="logo-wrapper" title="دبیرستان دوره اول انرژی اتمی بندرعباس">
+            <svg width="72" height="72" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="45" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4 3"/>
+                <g class="atomic-orbit"><ellipse cx="50" cy="50" rx="38" ry="14" transform="rotate(30 50 50)" stroke="#00d2ff" stroke-width="2.2"/><circle cx="83" cy="69" r="3.2" fill="#fbbf24"/></g>
+                <g class="atomic-orbit-2"><ellipse cx="50" cy="50" rx="38" ry="14" transform="rotate(-30 50 50)" stroke="#38bdf8" stroke-width="2.2"/><circle cx="17" cy="69" r="3.2" fill="#00d2ff"/></g>
+                <ellipse cx="50" cy="50" rx="38" ry="14" transform="rotate(90 50 50)" stroke="#7dd3fc" stroke-width="1.8" stroke-opacity="0.8"/>
+                <circle cx="50" cy="50" r="13" fill="url(#coreGrad)" stroke="#fbbf24" stroke-width="1.5"/>
+                <text x="50" y="55" text-anchor="middle" fill="#071324" font-size="16" font-weight="900" font-family="serif">π</text>
+                <defs><linearGradient id="coreGrad" x1="37" y1="37" x2="63" y2="63" gradientUnits="userSpaceOnUse"><stop stop-color="#fbbf24"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
+            </svg>
+        </div>
+        <div class="school-badge">⚛️ دبیرستان دوره اول انرژی اتمی بندرعباس</div>
+        <h1>کاوشگر جامع سه‌بعدی ریاضی (هفتم تا نهم + تیزهوشان)</h1>
+        <div class="credits-pill">ساخته شده توسط <strong>گروه سعید اعرابیان</strong> و <strong>استاد ذاکری</strong></div>
+    </header>
+
+    <div class="container">
+        <div class="grade-nav">
+            <button class="grade-btn active" onclick="switchGrade('g7', this)">📘 ریاضی هفتم</button>
+            <button class="grade-btn" onclick="switchGrade('g8', this)">📗 ریاضی هشتم</button>
+            <button class="grade-btn" onclick="switchGrade('g9', this)">📙 ریاضی نهم</button>
+            <button class="grade-btn gifted" onclick="switchGrade('gifted', this)">💎 تکمیلی تیزهوشان و انرژی اتمی</button>
+            <button class="grade-btn game-tab" onclick="switchGrade('arena', this)">🎮 میدان نبرد و چالش ریاضی</button>
+        </div>
+
+        <!-- پایه هفتم -->
+        <div id="g7" class="grade-panel active">
+            <div class="sub-tabs">
+                <button class="sub-btn active" onclick="switchSub('g7', 'g7-prime', this)">🔍 غربال اراتستن و اعداد اول</button>
+                <button class="sub-btn" onclick="switchSub('g7', 'g7-gcd', this)">🔢 ب.م.م و ک.م.م</button>
+                <button class="sub-btn" onclick="switchSub('g7', 'g7-eq', this)">⚖️ حل معادله خطی</button>
+                <button class="sub-btn" onclick="switchSub('g7', 'g7-frac', this)">➗ عملیات اعداد گویا و کسری</button>
+                <button class="sub-btn" onclick="switchSub('g7', 'g7-prism', this)">🧊 منشور سه‌بعدی</button>
+                <button class="sub-btn" onclick="switchSub('g7', 'g7-vec', this)">🧭 بردار و مختصات</button>
+            </div>
+            <div id="g7-prime" class="tool-box active">
+                <p class="hint">بررسی اول یا مرکب بودن عدد، نمایش تمام شمارنده‌ها و غربال اراتستن:</p>
+                <div class="form-grid"><div class="input-group"><label>عدد طبیعی (۲ تا ۱۰۰۰):</label><input type="number" id="p7-num" placeholder="مثلاً 97"></div></div>
+                <button class="action-btn" onclick="runTool('g7-prime')">بررسی عدد و نمایش غربال اراتستن</button>
+            </div>
+            <div id="g7-gcd" class="tool-box">
+                <div class="form-grid">
+                    <div class="input-group"><label>عدد اول:</label><input type="number" id="g7-n1" placeholder="مثلاً 48"></div>
+                    <div class="input-group"><label>عدد دوم:</label><input type="number" id="g7-n2" placeholder="مثلاً 60"></div>
+                </div>
+                <button class="action-btn" onclick="runTool('g7-gcd')">تجزیه به عوامل اول و محاسبه ب.م.م و ک.م.م</button>
+            </div>
+            <div id="g7-eq" class="tool-box">
+                <p class="hint">حل معادله درجه اول به فرم ax + b = cx + d با نمایش گام‌به‌گام معلوم و مجهول:</p>
+                <div class="form-grid">
+                    <div class="input-group"><label>ضریب x سمت چپ (a):</label><input type="number" step="any" id="eq-a" placeholder="مثلاً 5"></div>
+                    <div class="input-group"><label>عدد ثابت سمت چپ (b):</label><input type="number" step="any" id="eq-b" placeholder="مثلاً -4"></div>
+                    <div class="input-group"><label>ضریب x سمت راست (c):</label><input type="number" step="any" id="eq-c" placeholder="مثلاً 2"></div>
+                    <div class="input-group"><label>عدد ثابت سمت راست (d):</label><input type="number" step="any" id="eq-d" placeholder="مثلاً 11"></div>
+                </div>
+                <button class="action-btn" onclick="runTool('g7-eq')">حل گام‌به‌گام معادله</button>
+            </div>
+            <div id="g7-frac" class="tool-box">
+                <p class="hint">جمع، تفریق، ضرب و تقسیم دو عدد کسری با ساده‌سازی خودکار به کمک ب.م.م:</p>
+                <div class="form-grid">
+                    <div class="input-group"><label>صورت کسر اول:</label><input type="number" id="fn1" placeholder="مثلاً 3"></div>
+                    <div class="input-group"><label>مخرج کسر اول:</label><input type="number" id="fd1" placeholder="مثلاً 4"></div>
+                    <div class="input-group"><label>عملگر:</label><select id="f-op"><option value="+">جمع (+)</option><option value="-">تفریق (-)</option><option value="*">ضرب (×)</option><option value="/">تقسیم (÷)</option></select></div>
+                    <div class="input-group"><label>صورت کسر دوم:</label><input type="number" id="fn2" placeholder="مثلاً 5"></div>
+                    <div class="input-group"><label>مخرج کسر دوم:</label><input type="number" id="fd2" placeholder="مثلاً 6"></div>
+                </div>
+                <button class="action-btn" onclick="runTool('g7-frac')">محاسبه و ساده‌سازی کسر</button>
+            </div>
+            <div id="g7-prism" class="tool-box">
+                <div class="form-grid"><div class="input-group"><label>انتخاب حجم سه‌بعدی:</label><select id="g7-shape" onchange="render3DFields('g7')"><option value="cube">مکعب</option><option value="cuboid">مکعب مستطیل</option><option value="tri_prism">منشور سه‌پهلو</option></select></div></div>
+                <div id="g7-3d-inputs" class="form-grid"></div>
+                <button class="action-btn" onclick="runTool('g7-prism')">محاسبه حجم و نمایش مدل سه‌بعدی چرخان</button>
+            </div>
+            <div id="g7-vec" class="tool-box">
+                <div class="form-grid">
+                    <div class="input-group"><label>x₁ (نقطه A):</label><input type="number" id="vx1" placeholder="مثلاً 2"></div>
+                    <div class="input-group"><label>y₁ (نقطه A):</label><input type="number" id="vy1" placeholder="مثلاً -3"></div>
+                    <div class="input-group"><label>x₂ (نقطه B):</label><input type="number" id="vx2" placeholder="مثلاً 5"></div>
+                    <div class="input-group"><label>y₂ (نقطه B):</label><input type="number" id="vy2" placeholder="مثلاً 4"></div>
+                </div>
+                <button class="action-btn" onclick="runTool('g7-vec')">محاسبه بردار AB و رسم در دستگاه مختصات</button>
+            </div>
+        </div>
+
+        <!-- پایه هشتم -->
+        <div id="g8" class="grade-panel">
+            <div class="sub-tabs">
+                <button class="sub-btn active" onclick="switchSub('g8', 'g8-geo', this)">📐 مساحت و محیط اشکال</button>
+                <button class="sub-btn" onclick="switchSub('g8', 'g8-pyth', this)">📏 قضیه فیثاغورس</button>
+                <button class="sub-btn" onclick="switchSub('g8', 'g8-heron', this)">🔺 قضیه هرون (مثلث)</button>
+                <button class="sub-btn" onclick="switchSub('g8', 'g8-alg', this)">🔤 ساده‌سازی جبری</button>
+                <button class="sub-btn" onclick="switchSub('g8', 'g8-stat', this)">📊 آمار و احتمال</button>
+                <button class="sub-btn" onclick="switchSub('g8', 'g8-cyl', this)">🛢️ استوانه سه‌بعدی</button>
+            </div>
+            <div id="g8-geo" class="tool-box active">
+                <div class="form-grid"><div class="input-group"><label>انتخاب شکل هندسی:</label><select id="g8-shape" onchange="renderG8Fields()"><option value="square">مربع</option><option value="rectangle">مستطیل</option><option value="trapezoid">ذوزنقه</option><option value="rhombus">لوزی</option><option value="circle">دایره</option></select></div></div>
+                <div id="g8-shape-inputs" class="form-grid"></div>
+                <button class="action-btn" onclick="runTool('g8-geo')">محاسبه مساحت و محیط</button>
+            </div>
+            <div id="g8-pyth" class="tool-box">
+                <div class="form-grid">
+                    <div class="input-group"><label>مجهول مسئله:</label><select id="pyth-mode"><option value="hyp">محاسبه وتر (با داشتن دو ضلع قائمه)</option><option value="leg">محاسبه ضلع قائمه (با داشتن وتر و یک ضلع)</option></select></div>
+                    <div class="input-group"><label>مقدار اول (ضلع یا وتر):</label><input type="number" step="any" id="pyth-v1" placeholder="مثلاً 3"></div>
+                    <div class="input-group"><label>مقدار دوم (ضلع قائمه):</label><input type="number" step="any" id="pyth-v2" placeholder="مثلاً 4"></div>
+                </div>
+                <button class="action-btn" onclick="runTool('g8-pyth')">حل با قضیه فیثاغورس و رسم مثلث</button>
+            </div>
+            <div id="g8-heron" class="tool-box">
+                <div class="form-grid">
+                    <div class="input-group"><label>ضلع اول (a):</label><input type="number" step="any" id="her-a" placeholder="مثلاً 5"></div>
+                    <div class="input-group"><label>ضلع دوم (b):</label><input type="number" step="any" id="her-b" placeholder="مثلاً 6"></div>
+                    <div class="input-group"><label>ضلع سوم (c):</label><input type="number" step="any" id="her-c" placeholder="مثلاً 7"></div>
+                </div>
+                <button class="action-btn" onclick="runTool('g8-heron')">محاسبه مساحت با فرمول هرون و رسم مثلث</button>
+            </div>
+            <div id="g8-alg" class="tool-box">
+                <p class="hint">مثال: 4a - 2b + 3a + 7b - 5 یا 2*(3x - 4) + 5x</p>
+                <div class="input-group" style="margin-bottom:15px;"><label>عبارت جبری:</label><input type="text" id="g8-expr" class="ltr" placeholder="3x + 2y - x + 5y"></div>
+                <button class="action-btn" onclick="runTool('g8-alg')">ساده‌سازی و مرتب‌سازی عبارت</button>
+            </div>
+            <div id="g8-stat" class="tool-box">
+                <p class="hint">اعداد آماری را با کاما (,) از هم جدا کنید تا میانگین، میانه، مد و دامنه تغییرات محاسبه شود:</p>
+                <div class="input-group" style="margin-bottom:15px;"><label>لیست داده‌ها:</label><input type="text" id="stat-list" class="ltr" placeholder="12, 15, 18, 15, 20, 14, 19"></div>
+                <button class="action-btn" onclick="runTool('g8-stat')">تحلیل آماری داده‌ها</button>
+            </div>
+            <div id="g8-cyl" class="tool-box">
+                <div class="form-grid">
+                    <div class="input-group"><label>شعاع قاعده استوانه (r):</label><input type="number" step="any" id="cyl-r" placeholder="مثلاً 4"></div>
+                    <div class="input-group"><label>ارتفاع استوانه (h):</label><input type="number" step="any" id="cyl-h" placeholder="مثلاً 10"></div>
+                </div>
+                <button class="action-btn" onclick="runTool('g8-cyl')">محاسبه حجم و نمایش مدل سه‌بعدی استوانه</button>
+            </div>
+        </div>
+
+        <!-- پایه نهم -->
+        <div id="g9" class="grade-panel">
+            <div class="sub-tabs">
+                <button class="sub-btn active" onclick="switchSub('g9', 'g9-id', this)">⚡ اتحادهای جبری نهم</button>
+                <button class="sub-btn" onclick="switchSub('g9', 'g9-quad', this)">📈 معادله درجه دوم (دلتا) و رسم سهمی</button>
+                <button class="sub-btn" onclick="switchSub('g9', 'g9-sys', this)">🔀 دستگاه دو معادله دو مجهول</button>
+                <button class="sub-btn" onclick="switchSub('g9', 'g9-line', this)">📏 شیب و معادله خط</button>
+                <button class="sub-btn" onclick="switchSub('g9', 'g9-3d', this)">🌐 حجم‌های سه‌بعدی نهم (کره، مخروط، هرم)</button>
+            </div>
+            <div id="g9-id" class="tool-box active">
+                <div class="form-grid">
+                    <div class="input-group"><label>نوع اتحاد:</label><select id="id9-type"><option value="sq_sum">مربع دوجمله‌ای: (ax + b)²</option><option value="sq_diff">مربع تفاضل: (ax - b)²</option><option value="conj">اتحاد مزدوج: (ax + b)(ax - b)</option><option value="common">اتحاد جمله مشترک: (x + a)(x + b)</option></select></div>
+                    <div class="input-group"><label>مقدار اول (a):</label><input type="number" step="any" id="id9-a" placeholder="مثلاً 2"></div>
+                    <div class="input-group"><label>مقدار دوم (b):</label><input type="number" step="any" id="id9-b" placeholder="مثلاً 5"></div>
+                </div>
+                <button class="action-btn" onclick="runTool('g9-id')">بسط و نمایش گام‌به‌گام اتحاد</button>
+            </div>
+            <div id="g9-quad" class="tool-box">
+                <p class="hint">حل معادله ax² + bx + c = 0 با روش دلتا (Δ = b² - 4ac) و رسم نمودار سهمی آن:</p>
+                <div class="form-grid">
+                    <div class="input-group"><label>ضریب x² (a):</label><input type="number" step="any" id="qa" placeholder="مثلاً 1"></div>
+                    <div class="input-group"><label>ضریب x (b):</label><input type="number" step="any" id="qb" placeholder="مثلاً -5"></div>
+                    <div class="input-group"><label>عدد ثابت (c):</label><input type="number" step="any" id="qc" placeholder="مثلاً 6"></div>
+                </div>
+                <button class="action-btn" onclick="runTool('g9-quad')">محاسبه دلتا، ریشه‌ها و رسم سهمی</button>
+            </div>
+            <div id="g9-sys" class="tool-box">
+                <p class="hint">حل دستگاه معادلات خطی: { a₁x + b₁y = c₁  و  a₂x + b₂y = c₂ } همراه با نمایش نقطه برخورد دو خط:</p>
+                <div class="form-grid">
+                    <div class="input-group"><label>a₁ (معادله اول):</label><input type="number" step="any" id="sa1" placeholder="مثلاً 2"></div>
+                    <div class="input-group"><label>b₁ (معادله اول):</label><input type="number" step="any" id="sb1" placeholder="مثلاً 1"></div>
+                    <div class="input-group"><label>c₁ (معادله اول):</label><input type="number" step="any" id="sc1" placeholder="مثلاً 7"></div>
+                    <div class="input-group"><label>a₂ (معادله دوم):</label><input type="number" step="any" id="sa2" placeholder="مثلاً 1"></div>
+                    <div class="input-group"><label>b₂ (معادله دوم):</label><input type="number" step="any" id="sb2" placeholder="مثلاً -1"></div>
+                    <div class="input-group"><label>c₂ (معادله دوم):</label><input type="number" step="any" id="sc2" placeholder="مثلاً 2"></div>
+                </div>
+                <button class="action-btn" onclick="runTool('g9-sys')">حل دستگاه و نمایش نقطه تقاطع</button>
+            </div>
+            <div id="g9-line" class="tool-box">
+                <div class="form-grid">
+                    <div class="input-group"><label>x₁:</label><input type="number" step="any" id="lx1" placeholder="مثلاً 1"></div>
+                    <div class="input-group"><label>y₁:</label><input type="number" step="any" id="ly1" placeholder="مثلاً 3"></div>
+                    <div class="input-group"><label>x₂:</label><input type="number" step="any" id="lx2" placeholder="مثلاً 4"></div>
+                    <div class="input-group"><label>y₂:</label><input type="number" step="any" id="ly2" placeholder="مثلاً 9"></div>
+                </div>
+                <button class="action-btn" onclick="runTool('g9-line')">یافتن شیب، معادله خط و رسم نمودار</button>
+            </div>
+            <div id="g9-3d" class="tool-box">
+                <div class="form-grid"><div class="input-group"><label>انتخاب حجم سه‌بعدی پایه نهم:</label><select id="g9-shape" onchange="render3DFields('g9')"><option value="sphere">کره</option><option value="cone">مخروط</option><option value="pyramid">هرم با قاعده مربعی</option></select></div></div>
+                <div id="g9-3d-inputs" class="form-grid"></div>
+                <button class="action-btn" onclick="runTool('g9-3d')">محاسبه حجم، مساحت و چرخش سه‌بعدی</button>
+            </div>
+        </div>
+
+        <!-- تکمیلی تیزهوشان و انرژی اتمی -->
+        <div id="gifted" class="grade-panel">
+            <div class="sub-tabs">
+                <button class="sub-btn active" onclick="switchSub('gifted', 'gf-seq', this)">🧩 دنباله‌های پیشرفته و الگویابی</button>
+                <button class="sub-btn" onclick="switchSub('gifted', 'gf-cube', this)">💎 اتحادهای مکعب و چاق و لاغر</button>
+                <button class="sub-btn" onclick="switchSub('gifted', 'gf-comb', this)">🎲 ترکیبیات، جایگشت و قطرها</button>
+                <button class="sub-btn" onclick="switchSub('gifted', 'gf-thales', this)">📐 قضیه تالس و تشابه</button>
+                <button class="sub-btn" onclick="switchSub('gifted', 'gf-rad', this)">√ گویا کردن مخرج و رادیکال</button>
+            </div>
+            <div id="gf-seq" class="tool-box active">
+                <div class="form-grid">
+                    <div class="input-group"><label>نوع دنباله تکمیلی:</label><select id="seq-type"><option value="arith">دنباله حسابی (قدر نسبت ثابت d)</option><option value="geom">دنباله هندسی (نسبت مشترک r)</option><option value="tri">اعداد مثلثی و دست دادن (n(n+1)/2)</option></select></div>
+                    <div class="input-group"><label>جمله اول (a₁):</label><input type="number" step="any" id="seq-a1" placeholder="مثلاً 3"></div>
+                    <div class="input-group"><label>قدر نسبت (d یا r):</label><input type="number" step="any" id="seq-d" placeholder="مثلاً 4"></div>
+                    <div class="input-group"><label>شماره جمله مورد نظر (n):</label><input type="number" id="seq-n" placeholder="مثلاً 20"></div>
+                </div>
+                <button class="action-btn purple" onclick="runTool('gf-seq')">محاسبه جمله nام و مجموع جملات</button>
+            </div>
+            <div id="gf-cube" class="tool-box">
+                <div class="form-grid">
+                    <div class="input-group"><label>انتخاب اتحاد تکمیلی:</label><select id="cube-id-type"><option value="cube_sum">مکعب مجموع: (a + b)³</option><option value="cube_diff">مکعب تفاضل: (a - b)³</option><option value="sum_cubes">چاق و لاغر (مجموع مکعبات): a³ + b³</option><option value="diff_cubes">چاق و لاغر (تفاضل مکعبات): a³ - b³</option></select></div>
+                    <div class="input-group"><label>مقدار اول (a):</label><input type="number" step="any" id="cid-a" placeholder="مثلاً 2"></div>
+                    <div class="input-group"><label>مقدار دوم (b):</label><input type="number" step="any" id="cid-b" placeholder="مثلاً 3"></div>
+                </div>
+                <button class="action-btn purple" onclick="runTool('gf-cube')">تجزیه و محاسبه اتحاد تکمیلی</button>
+            </div>
+            <div id="gf-comb" class="tool-box">
+                <div class="form-grid">
+                    <div class="input-group"><label>تعداد کل عناصر یا اضلاع (n):</label><input type="number" id="comb-n" placeholder="مثلاً 8"></div>
+                    <div class="input-group"><label>تعداد انتخابی (r):</label><input type="number" id="comb-r" placeholder="مثلاً 3"></div>
+                </div>
+                <button class="action-btn purple" onclick="runTool('gf-comb')">محاسبه ترکیبیات، جایگشت و فرمول‌های تیزهوشان</button>
+            </div>
+            <div id="gf-thales" class="tool-box">
+                <div class="form-grid">
+                    <div class="input-group"><label>قطعه بالایی سمت چپ (AD):</label><input type="number" step="any" id="th-ad" placeholder="مثلاً 4"></div>
+                    <div class="input-group"><label>قطعه پایینی سمت چپ (DB):</label><input type="number" step="any" id="th-db" placeholder="مثلاً 6"></div>
+                    <div class="input-group"><label>قطعه بالایی سمت راست (AE):</label><input type="number" step="any" id="th-ae" placeholder="مثلاً 6"></div>
+                </div>
+                <button class="action-btn purple" onclick="runTool('gf-thales')">محاسبه قطعه مجهول EC و نسبت تشابه</button>
+            </div>
+            <div id="gf-rad" class="tool-box">
+                <p class="hint">گویا کردن کسرهایی به شکل  a / (√b + √c)  با ضرب در مزدوج مخرج (مبحث ویژه تیزهوشان نهم):</p>
+                <div class="form-grid">
+                    <div class="input-group"><label>عدد صورت (a):</label><input type="number" step="any" id="rad-a" placeholder="مثلاً 6"></div>
+                    <div class="input-group"><label>زیر رادیکال اول در مخرج (b):</label><input type="number" step="any" id="rad-b" placeholder="مثلاً 5"></div>
+                    <div class="input-group"><label>زیر رادیکال دوم در مخرج (c):</label><input type="number" step="any" id="rad-c" placeholder="مثلاً 2"></div>
+                </div>
+                <button class="action-btn purple" onclick="runTool('gf-rad')">گویا کردن مخرج و نمایش راه‌حل</button>
+            </div>
+        </div>
+
+        <!-- میدان نبرد و چالش ریاضی -->
+        <div id="arena" class="grade-panel">
+            <div class="quiz-card">
+                <div class="quiz-header">
+                    <select id="quiz-level" onchange="generateQuestion()" style="max-width:270px;">
+                        <option value="all">🌟 همه پایه‌ها (هفتم تا نهم + تیزهوشان)</option>
+                        <option value="7">📘 سطح پایه هفتم</option>
+                        <option value="8">📗 سطح پایه هشتم</option>
+                        <option value="9">📙 سطح پایه نهم</option>
+                        <option value="gifted">💎 سطح تیزهوشان و انرژی اتمی</option>
+                    </select>
+                    <span class="badge" id="streak-badge">🔥 زنجیره پاسخ درست: 0</span>
+                </div>
+                <div id="quiz-tag" style="color:var(--accent-2); font-size:0.85rem; font-weight:700;">دسته‌بندی سوال</div>
+                <div class="quiz-q" id="quiz-question">در حال آماده‌سازی چالش...</div>
+                <div class="options-grid" id="quiz-options"></div>
+                <div id="quiz-feedback" style="margin-top:16px; font-weight:700; min-height:26px;"></div>
+                <button class="action-btn" style="margin-top:14px; max-width:260px;" onclick="generateQuestion()">سوال بعدی ⏭️</button>
+            </div>
+        </div>
+
+        <!-- باکس نمایش پاسخ و بوم گرافیکی/سه‌بعدی -->
+        <div id="result-box" class="result-box">
+            <div id="result-layout" class="result-layout">
+                <div>
+                    <div class="result-title">⚛️ تحلیل، فرمول و مراحل حل مسئله:</div>
+                    <div id="result-content" class="result-content"></div>
+                </div>
+                <div id="canvas-container" class="canvas-card" style="display: none;">
+                    <canvas id="math-canvas" width="340" height="260"></canvas>
+                    <div id="canvas-hint" class="canvas-hint">🖱️ برای چرخش شکل سه‌بعدی، روی آن بکشید</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>ساخته شده توسط <span>گروه سعید اعرابیان</span> و <span>استاد ذاکری</span></p>
+        <small>⚛️ دبیرستان دوره اول انرژی اتمی بندرعباس • آزمایشگاه تعاملی ریاضی متوسطه اول</small>
+    </footer>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
+
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('install-app-btn').style.display = 'flex';
+        });
+
+        async function installPWA() {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            await deferredPrompt.userChoice;
+            deferredPrompt = null;
+            document.getElementById('install-app-btn').style.display = 'none';
+        }
+
+        let soundEnabled = true;
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playTone(freq, type = 'sine', duration = 0.15) {
+            if (!soundEnabled) return;
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-toggle').innerText = soundEnabled ? '🔊 صدا: روشن' : '🔇 صدا: خاموش';
+        }
+
+        let xp = 0;
+        let streak = 0;
+        const ranks = [
+            { min: 0, title: '🌱 کاوشگر مبتدی' },
+            { min: 60, title: '🔭 پژوهشگر ریاضی' },
+            { min: 150, title: '⚛️ دانشمند جوان اتمی' },
+            { min: 300, title: '👑 نابغه تیزهوشان بندرعباس' }
+        ];
+
+        function addXP(points) {
+            xp += points;
+            document.getElementById('xp-display').innerText = `${xp} XP`;
+            const pct = Math.min(100, (xp % 100) + 10);
+            document.getElementById('xp-fill').style.width = `${pct}%`;
+            let currentRank = ranks[0].title;
+            for (const r of ranks) { if (xp >= r.min) currentRank = r.title; }
+            document.getElementById('rank-title').innerText = currentRank;
+        }
+
+        function toggleTheme() {
+            const root = document.documentElement;
+            const isDark = root.getAttribute('data-theme') === 'dark';
+            root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            document.getElementById('theme-toggle').innerText = isDark ? '🌙 حالت شب' : '☀️ حالت روز';
+            playTone(520, 'sine', 0.1);
+        }
+
+        function switchGrade(gradeId, btn) {
+            document.querySelectorAll('.grade-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.grade-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(gradeId).classList.add('active');
+            btn.classList.add('active');
+            document.getElementById('result-box').style.display = 'none';
+            playTone(440, 'sine', 0.08);
+            if (gradeId === 'arena') generateQuestion();
+        }
+
+        function switchSub(gradeId, toolId, btn) {
+            const parent = document.getElementById(gradeId);
+            parent.querySelectorAll('.tool-box').forEach(t => t.classList.remove('active'));
+            parent.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(toolId).classList.add('active');
+            btn.classList.add('active');
+            document.getElementById('result-box').style.display = 'none';
+            playTone(480, 'sine', 0.06);
+        }
+
+        function render3DFields(grade) {
+            if (grade === 'g7') {
+                const s = document.getElementById('g7-shape').value;
+                const box = document.getElementById('g7-3d-inputs');
+                if (s === 'cube') box.innerHTML = `<div class="input-group"><label>طول یال مکعب (a):</label><input type="number" step="any" id="d3-a" placeholder="مثلاً 4"></div>`;
+                else if (s === 'cuboid') box.innerHTML = `<div class="input-group"><label>طول:</label><input type="number" step="any" id="d3-l" placeholder="مثلاً 5"></div><div class="input-group"><label>عرض:</label><input type="number" step="any" id="d3-w" placeholder="مثلاً 3"></div><div class="input-group"><label>ارتفاع:</label><input type="number" step="any" id="d3-h" placeholder="مثلاً 4"></div>`;
+                else box.innerHTML = `<div class="input-group"><label>قاعده مثلث:</label><input type="number" step="any" id="d3-b" placeholder="مثلاً 4"></div><div class="input-group"><label>ارتفاع مثلث قاعده:</label><input type="number" step="any" id="d3-hb" placeholder="مثلاً 3"></div><div class="input-group"><label>ارتفاع منشور:</label><input type="number" step="any" id="d3-h" placeholder="مثلاً 8"></div>`;
+            } else {
+                const s = document.getElementById('g9-shape').value;
+                const box = document.getElementById('g9-3d-inputs');
+                if (s === 'sphere') box.innerHTML = `<div class="input-group"><label>شعاع کره (r):</label><input type="number" step="any" id="d9-r" placeholder="مثلاً 5"></div>`;
+                else if (s === 'cone') box.innerHTML = `<div class="input-group"><label>شعاع قاعده مخروط (r):</label><input type="number" step="any" id="d9-r" placeholder="مثلاً 3"></div><div class="input-group"><label>ارتفاع مخروط (h):</label><input type="number" step="any" id="d9-h" placeholder="مثلاً 7"></div>`;
+                else box.innerHTML = `<div class="input-group"><label>ضلع قاعده مربعی هرم (a):</label><input type="number" step="any" id="d9-a" placeholder="مثلاً 6"></div><div class="input-group"><label>ارتفاع هرم (h):</label><input type="number" step="any" id="d9-h" placeholder="مثلاً 8"></div>`;
+            }
+        }
+
+        function renderG8Fields() {
+            const s = document.getElementById('g8-shape').value;
+            const box = document.getElementById('g8-shape-inputs');
+            const map = {
+                square: `<div class="input-group"><label>ضلع مربع:</label><input type="number" step="any" id="g8-a" placeholder="مثلاً 5"></div>`,
+                rectangle: `<div class="input-group"><label>طول:</label><input type="number" step="any" id="g8-l" placeholder="مثلاً 6"></div><div class="input-group"><label>عرض:</label><input type="number" step="any" id="g8-w" placeholder="مثلاً 4"></div>`,
+                trapezoid: `<div class="input-group"><label>قاعده کوچک:</label><input type="number" step="any" id="g8-b1" placeholder="مثلاً 4"></div><div class="input-group"><label>قاعده بزرگ:</label><input type="number" step="any" id="g8-b2" placeholder="مثلاً 8"></div><div class="input-group"><label>ارتفاع:</label><input type="number" step="any" id="g8-h" placeholder="مثلاً 5"></div>`,
+                rhombus: `<div class="input-group"><label>قطر بزرگ:</label><input type="number" step="any" id="g8-d1" placeholder="مثلاً 8"></div><div class="input-group"><label>قطر کوچک:</label><input type="number" step="any" id="g8-d2" placeholder="مثلاً 6"></div>`,
+                circle: `<div class="input-group"><label>شعاع دایره (r):</label><input type="number" step="any" id="g8-r" placeholder="مثلاً 4"></div>`
+            };
+            box.innerHTML = map[s];
+        }
+
+        let animFrame = null;
+        let rotX = -0.35, rotY = 0.55;
+        let isDragging = false, lastX = 0, lastY = 0;
+        let currentScene = null;
+
+        const canvas = document.getElementById('math-canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.addEventListener('mousedown', e => { isDragging = true; lastX = e.clientX; lastY = e.clientY; });
+        window.addEventListener('mouseup', () => isDragging = false);
+        window.addEventListener('mousemove', e => {
+            if (!isDragging) return;
+            rotY += (e.clientX - lastX) * 0.012;
+            rotX += (e.clientY - lastY) * 0.012;
+            lastX = e.clientX; lastY = e.clientY;
+        });
+
+        canvas.addEventListener('touchstart', e => { isDragging = true; lastX = e.touches[0].clientX; lastY = e.touches[0].clientY; });
+        window.addEventListener('touchend', () => isDragging = false);
+        window.addEventListener('touchmove', e => {
+            if (!isDragging) return;
+            rotY += (e.touches[0].clientX - lastX) * 0.015;
+            rotX += (e.touches[0].clientY - lastY) * 0.015;
+            lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
+        });
+
+        function project3D(x, y, z, scale = 55) {
+            let y1 = y * Math.cos(rotX) - z * Math.sin(rotX);
+            let z1 = y * Math.sin(rotX) + z * Math.cos(rotX);
+            let x2 = x * Math.cos(rotY) + z1 * Math.sin(rotY);
+            let z2 = -x * Math.sin(rotY) + z1 * Math.cos(rotY);
+            const fov = 4.2;
+            const factor = fov / (fov + z2);
+            return {
+                x: canvas.width / 2 + x2 * scale * factor,
+                y: canvas.height / 2 + y1 * scale * factor
+            };
+        }
+
+        function drawLine3D(p1, p2, color = '#00d2ff', dash = false) {
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 2.2;
+            if (dash) ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawLabel(text, x, y, color = '#fbbf24') {
+            ctx.save();
+            ctx.font = 'bold 12px Vazirmatn, Tahoma, sans-serif';
+            ctx.fillStyle = 'rgba(4, 13, 26, 0.85)';
+            const w = ctx.measureText(text).width + 10;
+            ctx.fillRect(x - w / 2, y - 9, w, 18);
+            ctx.fillStyle = color;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, x, y);
+            ctx.restore();
+        }
+
+        function renderLoop() {
+            if (!currentScene) return;
+            const W = canvas.width, H = canvas.height;
+            ctx.clearRect(0, 0, W, H);
+
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+            ctx.lineWidth = 1;
+            for (let x = 20; x < W; x += 20) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+            for (let y = 20; y < H; y += 20) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+            if (!isDragging && currentScene.is3D) rotY += 0.008;
+
+            const kind = currentScene.kind;
+            const p = currentScene.params;
+
+            if (kind === 'cube' || kind === 'cuboid') {
+                const sx = kind === 'cube' ? 1.1 : 1.4;
+                const sy = kind === 'cube' ? 1.1 : 0.9;
+                const sz = kind === 'cube' ? 1.1 : 1.0;
+                const pts = [
+                    [-sx, -sy, -sz], [sx, -sy, -sz], [sx, sy, -sz], [-sx, sy, -sz],
+                    [-sx, -sy, sz], [sx, -sy, sz], [sx, sy, sz], [-sx, sy, sz]
+                ].map(v => project3D(v[0], v[1], v[2]));
+
+                const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+                ctx.fillStyle = 'rgba(0, 210, 255, 0.14)';
+                ctx.beginPath();
+                ctx.moveTo(pts[4].x, pts[4].y); ctx.lineTo(pts[5].x, pts[5].y);
+                ctx.lineTo(pts[6].x, pts[6].y); ctx.lineTo(pts[7].x, pts[7].y);
+                ctx.closePath(); ctx.fill();
+
+                edges.forEach((e, idx) => drawLine3D(pts[e[0]], pts[e[1]], idx < 4 ? '#38bdf8' : '#00d2ff', idx < 4));
+                if (kind === 'cube') drawLabel(`a = ${p.a}`, (pts[6].x + pts[7].x)/2, (pts[6].y + pts[7].y)/2 + 14);
+                else {
+                    drawLabel(`طول=${p.l}`, (pts[6].x + pts[7].x)/2, (pts[6].y + pts[7].y)/2 + 14);
+                    drawLabel(`ارتفاع=${p.h}`, pts[4].x - 24, (pts[4].y + pts[7].y)/2, '#34d399');
+                }
+            }
+            else if (kind === 'tri_prism') {
+                const pts = [
+                    [0, -1.1, -1.1], [-1.1, 0.9, -1.1], [1.1, 0.9, -1.1],
+                    [0, -1.1, 1.1], [-1.1, 0.9, 1.1], [1.1, 0.9, 1.1]
+                ].map(v => project3D(v[0], v[1], v[2]));
+                [[0,1],[1,2],[2,0],[3,4],[4,5],[5,3],[0,3],[1,4],[2,5]].forEach(e => drawLine3D(pts[e[0]], pts[e[1]]));
+                drawLabel(`ارتفاع=${p.h}`, (pts[2].x + pts[5].x)/2 + 24, (pts[2].y + pts[5].y)/2);
+            }
+            else if (kind === 'cylinder') {
+                const segs = 28, topPts = [], botPts = [];
+                for (let i = 0; i < segs; i++) {
+                    const ang = (i / segs) * Math.PI * 2;
+                    topPts.push(project3D(Math.cos(ang)*1.0, -1.1, Math.sin(ang)*1.0));
+                    botPts.push(project3D(Math.cos(ang)*1.0, 1.1, Math.sin(ang)*1.0));
+                }
+                for (let i = 0; i < segs; i++) {
+                    drawLine3D(topPts[i], topPts[(i+1)%segs], '#38bdf8');
+                    drawLine3D(botPts[i], botPts[(i+1)%segs], '#00d2ff');
+                }
+                drawLine3D(topPts[0], botPts[0], '#fbbf24');
+                drawLine3D(topPts[segs/2], botPts[segs/2], '#fbbf24');
+                const centerTop = project3D(0, -1.1, 0);
+                drawLine3D(centerTop, topPts[0], '#34d399');
+                drawLabel(`r = ${p.r}`, (centerTop.x + topPts[0].x)/2, centerTop.y - 12, '#34d399');
+                drawLabel(`h = ${p.h}`, topPts[0].x + 26, (topPts[0].y + botPts[0].y)/2);
+            }
+            else if (kind === 'cone') {
+                const segs = 28, apex = project3D(0, -1.3, 0), center = project3D(0, 1.0, 0), basePts = [];
+                for (let i = 0; i < segs; i++) {
+                    const ang = (i / segs) * Math.PI * 2;
+                    basePts.push(project3D(Math.cos(ang)*1.1, 1.0, Math.sin(ang)*1.1));
+                }
+                for (let i = 0; i < segs; i++) drawLine3D(basePts[i], basePts[(i+1)%segs], '#00d2ff');
+                drawLine3D(apex, basePts[0], '#38bdf8'); drawLine3D(apex, basePts[segs/2], '#38bdf8');
+                drawLine3D(apex, center, '#fbbf24', true); drawLine3D(center, basePts[0], '#34d399');
+                drawLabel(`h = ${p.h}`, center.x - 24, (apex.y + center.y)/2);
+                drawLabel(`r = ${p.r}`, (center.x + basePts[0].x)/2, center.y + 14, '#34d399');
+            }
+            else if (kind === 'pyramid') {
+                const apex = project3D(0, -1.3, 0);
+                const base = [[-1.1, 1.0, -1.1], [1.1, 1.0, -1.1], [1.1, 1.0, 1.1], [-1.1, 1.0, 1.1]].map(v => project3D(v[0], v[1], v[2]));
+                const center = project3D(0, 1.0, 0);
+                for (let i = 0; i < 4; i++) { drawLine3D(base[i], base[(i+1)%4], '#00d2ff'); drawLine3D(apex, base[i], '#38bdf8'); }
+                drawLine3D(apex, center, '#fbbf24', true);
+                drawLabel(`a = ${p.a}`, (base[2].x + base[3].x)/2, (base[2].y + base[3].y)/2 + 14);
+                drawLabel(`h = ${p.h}`, center.x - 24, (apex.y + center.y)/2, '#34d399');
+            }
+            else if (kind === 'sphere') {
+                const segs = 32;
+                for (let lat = -2; lat <= 2; lat++) {
+                    const y = lat * 0.45, rad = Math.sqrt(Math.max(0, 1.35*1.35 - y*y)), ring = [];
+                    for (let i = 0; i < segs; i++) { const a = (i / segs) * Math.PI * 2; ring.push(project3D(Math.cos(a)*rad, y, Math.sin(a)*rad)); }
+                    for (let i = 0; i < segs; i++) drawLine3D(ring[i], ring[(i+1)%segs], lat === 0 ? '#fbbf24' : 'rgba(0, 210, 255, 0.55)');
+                }
+                for (let lon = 0; lon < 3; lon++) {
+                    const phi = (lon / 3) * Math.PI, ring = [];
+                    for (let i = 0; i < segs; i++) { const theta = (i / segs) * Math.PI * 2; ring.push(project3D(Math.cos(theta)*Math.cos(phi)*1.35, Math.sin(theta)*1.35, Math.cos(theta)*Math.sin(phi)*1.35)); }
+                    for (let i = 0; i < segs; i++) drawLine3D(ring[i], ring[(i+1)%segs], 'rgba(56, 189, 248, 0.65)');
+                }
+                drawLabel(`شعاع کره r = ${p.r}`, W/2, H - 18, '#34d399');
+            }
+            else if (kind === 'pythagoras') {
+                const x0 = 95, y0 = 195, x1 = 245, y1 = 195, x2 = 95, y2 = 75;
+                ctx.fillStyle = 'rgba(0, 210, 255, 0.16)';
+                ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.lineTo(x2, y2); ctx.closePath(); ctx.fill();
+                drawLine3D({x:x0,y:y0}, {x:x1,y:y1}); drawLine3D({x:x1,y:y1}, {x:x2,y:y2}, '#34d399'); drawLine3D({x:x2,y:y2}, {x:x0,y:y0});
+                ctx.strokeStyle = '#fbbf24'; ctx.strokeRect(x0, y0 - 15, 15, 15);
+                drawLabel(`a = ${p.a}`, x0 - 28, (y0+y2)/2);
+                drawLabel(`b = ${p.b}`, (x0+x1)/2, y0 + 16);
+                drawLabel(`وتر c = ${p.c}`, (x1+x2)/2 + 30, (y1+y2)/2 - 8, '#34d399');
+            }
+            else if (kind === 'heron') {
+                const sides = [p.a, p.b, p.c].sort((x, y) => y - x);
+                const base = sides[0], s1 = sides[1], s2 = sides[2];
+                const cosA = (base*base + s1*s1 - s2*s2) / (2 * base * s1);
+                const sinA = Math.sqrt(Math.max(0, 1 - cosA*cosA));
+                const rawX = s1 * cosA, rawY = s1 * sinA;
+                const minX = Math.min(0, rawX), maxX = Math.max(base, rawX);
+                const spanX = maxX - minX, spanY = Math.max(rawY, 0.1);
+                const scale = Math.min(200 / spanX, 130 / spanY);
+                const offX = (W - spanX * scale) / 2 - minX * scale, baseY = 195;
+                const pA = {x: offX, y: baseY}, pB = {x: offX + base*scale, y: baseY}, pC = {x: offX + rawX*scale, y: baseY - rawY*scale};
+                ctx.fillStyle = 'rgba(0, 210, 255, 0.16)';
+                ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.lineTo(pC.x, pC.y); ctx.closePath(); ctx.fill();
+                drawLine3D(pA, pB); drawLine3D(pB, pC); drawLine3D(pC, pA);
+                drawLabel(`${base}`, (pA.x+pB.x)/2, baseY + 15);
+                drawLabel(`${s1}`, (pA.x+pC.x)/2 - 20, (pA.y+pC.y)/2);
+                drawLabel(`${s2}`, (pB.x+pC.x)/2 + 20, (pB.y+pC.y)/2, '#34d399');
+            }
+            else if (kind === 'parabola' || kind === 'line') {
+                const cx = W/2, cy = H/2;
+                drawLine3D({x: 20, y: cy}, {x: W-20, y: cy}, 'rgba(148,163,184,0.5)');
+                drawLine3D({x: cx, y: 20}, {x: cx, y: H-20}, 'rgba(148,163,184,0.5)');
+                ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                let started = false;
+                for (let px = -140; px <= 140; px += 2) {
+                    const xVal = px / 18;
+                    const yVal = kind === 'parabola' ? (p.a * xVal * xVal + p.b * xVal + p.c) : (p.m * xVal + p.h);
+                    const py = cy - yVal * 18;
+                    if (py >= 10 && py <= H - 10) {
+                        if (!started) { ctx.moveTo(cx + px, py); started = true; }
+                        else ctx.lineTo(cx + px, py);
+                    }
+                }
+                ctx.stroke();
+                drawLabel(kind === 'parabola' ? 'نمودار سهمی' : `y = ${p.m}x + ${p.h}`, W/2, 22, '#34d399');
+            }
+            else if (kind === 'vector') {
+                const cx = W/2, cy = H/2, sc = 16;
+                drawLine3D({x: 20, y: cy}, {x: W-20, y: cy}, 'rgba(148,163,184,0.45)');
+                drawLine3D({x: cx, y: 20}, {x: cx, y: H-20}, 'rgba(148,163,184,0.45)');
+                const p1 = {x: cx + p.x1*sc, y: cy - p.y1*sc};
+                const p2 = {x: cx + p.x2*sc, y: cy - p.y2*sc};
+                drawLine3D(p1, p2, '#fbbf24');
+                ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(p2.x, p2.y, 5, 0, Math.PI*2); ctx.fill();
+                drawLabel(`A(${p.x1},${p.y1})`, p1.x, p1.y + 14);
+                drawLabel(`B(${p.x2},${p.y2})`, p2.x, p2.y - 14, '#34d399');
+            }
+            else if (kind === 'system') {
+                const cx = W/2, cy = H/2, sc = 15;
+                drawLine3D({x: 20, y: cy}, {x: W-20, y: cy}, 'rgba(148,163,184,0.45)');
+                drawLine3D({x: cx, y: 20}, {x: cx, y: H-20}, 'rgba(148,163,184,0.45)');
+                const drawEqLine = (a, b, c, col) => {
+                    if (Math.abs(b) > 1e-6) {
+                        const xL = -10, xR = 10;
+                        const yL = (c - a*xL)/b, yR = (c - a*xR)/b;
+                        drawLine3D({x: cx + xL*sc, y: cy - yL*sc}, {x: cx + xR*sc, y: cy - yR*sc}, col);
+                    }
+                };
+                drawEqLine(p.a1, p.b1, p.c1, '#00d2ff');
+                drawEqLine(p.a2, p.b2, p.c2, '#c084fc');
+                const ix = cx + p.x*sc, iy = cy - p.y*sc;
+                if (ix > 15 && ix < W-15 && iy > 15 && iy < H-15) {
+                    ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(ix, iy, 5.5, 0, Math.PI*2); ctx.fill();
+                    drawLabel(`تقاطع (${p.x}, ${p.y})`, ix, iy - 15, '#34d399');
+                }
+            }
+
+            if (currentScene.is3D) animFrame = requestAnimationFrame(renderLoop);
+        }
+
+        function showResult(htmlText, sceneObj = null) {
+            if (animFrame) cancelAnimationFrame(animFrame);
+            document.getElementById('result-content').innerHTML = htmlText;
+            const cCard = document.getElementById('canvas-container');
+            const layout = document.getElementById('result-layout');
+            if (sceneObj) {
+                currentScene = sceneObj;
+                cCard.style.display = 'flex';
+                layout.classList.add('with-canvas');
+                document.getElementById('canvas-hint').innerText = sceneObj.is3D ? '🖱️ مدل سه‌بعدی تعاملی: برای چرخاندن شکل، روی آن بکشید' : '📐 ترسیم دقیق هندسی و مختصاتی';
+                renderLoop();
+            } else {
+                currentScene = null;
+                cCard.style.display = 'none';
+                layout.classList.remove('with-canvas');
+            }
+            document.getElementById('result-box').style.display = 'block';
+            playTone(620, 'triangle', 0.14);
+            addXP(15);
+        }
+
+        function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b !== 0) { [a, b] = [b, a % b]; } return a; }
+        function primeFactors(n) {
+            if (n <= 1) return String(n);
+            const f = {}; let d = 2, t = n;
+            while (d * d <= t) { while (t % d === 0) { f[d] = (f[d] || 0) + 1; t = Math.floor(t / d); } d++; }
+            if (t > 1) f[t] = (f[t] || 0) + 1;
+            return Object.entries(f).map(([k, v]) => v > 1 ? `${k}^${v}` : `${k}`).join(' × ');
+        }
+
+        function simplifyAlgebra(rawExpr) {
+            let s = rawExpr.replace(/\s+/g, '').replace(/−/g, '-').replace(/×/g, '*').replace(/\^/g, '**');
+            const parenRegex = /([+-]?\d*\.?\d*)\*?\(([^()]+)\)/;
+            while (parenRegex.test(s)) {
+                s = s.replace(parenRegex, (_, coefStr, inner) => {
+                    let mult = (coefStr === '' || coefStr === '+') ? 1 : (coefStr === '-' ? -1 : parseFloat(coefStr));
+                    const innerTerms = inner.match(/[+-]?[^+-]+/g) || [];
+                    const parts = [];
+                    for (const it of innerTerms) {
+                        const tm = it.match(/^([+-]?\d*\.?\d*)\*?([a-zA-Z0-9\*]*)$/);
+                        let cVal = (tm[1] === '' || tm[1] === '+') ? 1 : (tm[1] === '-' ? -1 : parseFloat(tm[1]));
+                        let newC = mult * cVal; if (newC === 0) continue;
+                        let sign = newC > 0 ? '+' : '';
+                        let cFmt = Number.isInteger(newC) ? String(newC) : String(Number(newC.toFixed(4)));
+                        if (tm[2]) { if (cFmt === '1') cFmt = ''; else if (cFmt === '-1') cFmt = '-'; parts.push(cFmt === '' || cFmt === '-' ? `${sign}${cFmt}${tm[2]}` : `${sign}${cFmt}*${tm[2]}`); }
+                        else parts.push(`${sign}${cFmt}`);
+                    }
+                    return parts.length ? parts.join('') : '+0';
+                });
+            }
+            const terms = s.match(/[+-]?[^+-]+/g) || [];
+            const likeTerms = {};
+            for (const t of terms) {
+                const m = t.match(/^([+-]?\d*\.?\d*)\*?([a-zA-Z][a-zA-Z0-9\*]*)?$/);
+                let coef = (m[1] === '' || m[1] === '+') ? 1 : (m[1] === '-' ? -1 : parseFloat(m[1]));
+                let varPart = m[2] ? m[2].split('*').sort().join('*') : '';
+                likeTerms[varPart] = (likeTerms[varPart] || 0) + coef;
+            }
+            const sortedVars = Object.keys(likeTerms).filter(k => k !== '').sort();
+            if ('' in likeTerms) sortedVars.push('');
+            const resParts = [];
+            for (const v of sortedVars) {
+                const val = likeTerms[v]; if (Math.abs(val) < 1e-9) continue;
+                const valFmt = Number.isInteger(val) ? String(val) : String(Number(val.toFixed(4)));
+                const dispVar = v.replace(/\*\*/g, '^').replace(/\*/g, '');
+                let part = v === '' ? valFmt : (valFmt === '1' ? dispVar : (valFmt === '-1' ? `-${dispVar}` : `${valFmt}${dispVar}`));
+                if (!resParts.length) resParts.push(part);
+                else resParts.push(part.startsWith('-') ? ` - ${part.slice(1)}` : ` + ${part}`);
+            }
+            return resParts.length ? resParts.join('') : '0';
+        }
+
+        function runTool(id) {
+            const r3 = n => Number(n.toFixed(3));
+            const pi = 3.14159;
+
+            if (id === 'g7-prime') {
+                const n = parseInt(document.getElementById('p7-num').value);
+                if (!n || n < 2 || n > 1000) return showResult('⚠️ عددی بین ۲ تا ۱۰۰۰ وارد کنید.');
+                const divs = [];
+                for (let i = 1; i <= n; i++) if (n % i === 0) divs.push(i);
+                const isPrime = divs.length === 2;
+                const sieve = [];
+                for (let k = 2; k <= n; k++) {
+                    let ok = true;
+                    for (let j = 2; j * j <= k; j++) if (k % j === 0) { ok = false; break; }
+                    if (ok) sieve.push(k);
+                }
+                showResult(`🔹 وضعیت عدد ${n}: <span class='badge'>${isPrime ? 'عدد اول است (فقط ۲ شمارنده دارد)' : 'عدد مرکب است'}</span>\n🔸 شمارنده‌های ${n}: ${divs.join(' ، ')}\n🔸 تجزیه به عوامل اول: <span dir='ltr'>${primeFactors(n)}</span>\n✨ غربال اراتستن (اعداد اول تا ${n}):\n${sieve.join(' ، ')}`);
+            }
+            else if (id === 'g7-gcd') {
+                const n1 = parseInt(document.getElementById('g7-n1').value), n2 = parseInt(document.getElementById('g7-n2').value);
+                if (!n1 || !n2 || n1 <= 0 || n2 <= 0) return showResult('⚠️ دو عدد طبیعی مثبت وارد کنید.');
+                const g = gcd(n1, n2), l = (n1 * n2) / g;
+                showResult(`🔸 تجزیه ${n1}: <span dir='ltr'>${primeFactors(n1)}</span>\n🔸 تجزیه ${n2}: <span dir='ltr'>${primeFactors(n2)}</span>\n✅ ب.م.م: <span class='badge'>${g}</span>\n✅ ک.م.م: <span class='badge'>${l}</span>`);
+            }
+            else if (id === 'g7-eq') {
+                const a = parseFloat(document.getElementById('eq-a').value) || 0, b = parseFloat(document.getElementById('eq-b').value) || 0;
+                const c = parseFloat(document.getElementById('eq-c').value) || 0, d = parseFloat(document.getElementById('eq-d').value) || 0;
+                const diffX = a - c, diffC = d - b;
+                if (diffX === 0) return showResult(diffC === 0 ? '♾️ معادله بی‌شمار جواب دارد (اتحاد است).' : '❌ معادله هیچ جوابی ندارد.');
+                const x = r3(diffC / diffX);
+                showResult(`⚖️ معادله: <span dir='ltr'>${a}x + (${b}) = ${c}x + (${d})</span>\n🔹 گام ۱ (معلوم و مجهول): <span dir='ltr'>(${a} - ${c})x = ${d} - (${b})</span>\n🔹 گام ۲: <span dir='ltr'>${diffX}x = ${diffC}</span>\n✅ جواب نهایی معادله: <span class='badge' dir='ltr'>x = ${x}</span>`);
+            }
+            else if (id === 'g7-frac') {
+                const n1 = parseInt(document.getElementById('fn1').value), d1 = parseInt(document.getElementById('fd1').value);
+                const n2 = parseInt(document.getElementById('fn2').value), d2 = parseInt(document.getElementById('fd2').value);
+                const op = document.getElementById('f-op').value;
+                if (!d1 || !d2 || isNaN(n1) || isNaN(n2)) return showResult('⚠️ صورت و مخرج هر دو کسر را وارد کنید (مخرج صفر نباشد).');
+                let resN, resD;
+                if (op === '+') { resN = n1*d2 + n2*d1; resD = d1*d2; }
+                else if (op === '-') { resN = n1*d2 - n2*d1; resD = d1*d2; }
+                else if (op === '*') { resN = n1*n2; resD = d1*d2; }
+                else { if (n2 === 0) return showResult('❌ تقسیم بر صفر ممکن نیست.'); resN = n1*d2; resD = d1*n2; }
+                if (resD < 0) { resN = -resN; resD = -resD; }
+                const g = gcd(resN, resD);
+                const simpN = resN / g, simpD = resD / g;
+                showResult(`➗ حاصل اولیه: <span dir='ltr'>${resN} / ${resD}</span>\n✅ شکل ساده‌شده کسر: <span class='badge' dir='ltr'>${simpD === 1 ? simpN : `${simpN} / ${simpD}`}</span> (مقدار اعشاری: ${r3(simpN/simpD)})`);
+            }
+            else if (id === 'g7-prism') {
+                const s = document.getElementById('g7-shape').value;
+                if (s === 'cube') {
+                    const a = parseFloat(document.getElementById('d3-a').value);
+                    if (!a || a <= 0) return showResult('⚠️ طول یال مکعب را وارد کنید.');
+                    showResult(`🧊 فرمول حجم مکعب: a³\n✅ حجم مکعب: <span class='badge'>${r3(a**3)}</span>\n✅ مساحت کل (۶a²): <span class='badge'>${r3(6*a*a)}</span>`, {kind:'cube', params:{a}, is3D:true});
+                } else if (s === 'cuboid') {
+                    const l = parseFloat(document.getElementById('d3-l').value), w = parseFloat(document.getElementById('d3-w').value), h = parseFloat(document.getElementById('d3-h').value);
+                    if (!l || !w || !h) return showResult('⚠️ ابعاد را کامل وارد کنید.');
+                    showResult(`📦 حجم مکعب مستطیل (طول × عرض × ارتفاع): <span class='badge'>${r3(l*w*h)}</span>\n✅ مساحت کل: <span class='badge'>${r3(2*(l*w+l*h+w*h))}</span>`, {kind:'cuboid', params:{l,w,h}, is3D:true});
+                } else {
+                    const b = parseFloat(document.getElementById('d3-b').value), hb = parseFloat(document.getElementById('d3-hb').value), h = parseFloat(document.getElementById('d3-h').value);
+                    if (!b || !hb || !h) return showResult('⚠️ مقادیر را کامل وارد کنید.');
+                    const baseArea = 0.5 * b * hb;
+                    showResult(`🔺 مساحت قاعده مثلثی: ${r3(baseArea)}\n✅ حجم منشور سه‌پهلو (مساحت قاعده × ارتفاع): <span class='badge'>${r3(baseArea * h)}</span>`, {kind:'tri_prism', params:{h}, is3D:true});
+                }
+            }
+            else if (id === 'g7-vec') {
+                const x1 = parseFloat(document.getElementById('vx1').value), y1 = parseFloat(document.getElementById('vy1').value);
+                const x2 = parseFloat(document.getElementById('vx2').value), y2 = parseFloat(document.getElementById('vy2').value);
+                if ([x1,y1,x2,y2].some(isNaN)) return showResult('⚠️ مختصات هر دو نقطه را وارد کنید.');
+                const dx = x2 - x1, dy = y2 - y1;
+                showResult(`🧭 فرمول بردار انتقال AB = B - A:\n🔹 طول بردار (Δx): ${x2} - (${x1}) = ${dx}\n🔹 عرض بردار (Δy): ${y2} - (${y1}) = ${dy}\n✅ مختصات بردار AB: <span class='badge' dir='ltr'>[ ${dx} , ${dy} ]</span>`, {kind:'vector', params:{x1,y1,x2,y2}, is3D:false});
+            }
+            else if (id === 'g8-geo') {
+                const s = document.getElementById('g8-shape').value;
+                if (s === 'square') { const a = parseFloat(document.getElementById('g8-a').value); showResult(`✅ مساحت مربع: <span class='badge'>${r3(a*a)}</span>\n✅ محیط مربع: <span class='badge'>${r3(4*a)}</span>`); }
+                else if (s === 'rectangle') { const l = parseFloat(document.getElementById('g8-l').value), w = parseFloat(document.getElementById('g8-w').value); showResult(`✅ مساحت مستطیل: <span class='badge'>${r3(l*w)}</span>\n✅ محیط مستطیل: <span class='badge'>${r3(2*(l+w))}</span>`); }
+                else if (s === 'trapezoid') { const b1 = parseFloat(document.getElementById('g8-b1').value), b2 = parseFloat(document.getElementById('g8-b2').value), h = parseFloat(document.getElementById('g8-h').value); showResult(`✅ مساحت ذوزنقه: <span class='badge'>${r3(((b1+b2)*h)/2)}</span>`); }
+                else if (s === 'rhombus') { const d1 = parseFloat(document.getElementById('g8-d1').value), d2 = parseFloat(document.getElementById('g8-d2').value); showResult(`✅ مساحت لوزی: <span class='badge'>${r3((d1*d2)/2)}</span>`); }
+                else if (s === 'circle') { const r = parseFloat(document.getElementById('g8-r').value); showResult(`✅ مساحت دایره: <span class='badge'>${r3(pi*r*r)}</span>\n✅ محیط دایره: <span class='badge'>${r3(2*pi*r)}</span>`); }
+            }
+            else if (id === 'g8-pyth') {
+                const mode = document.getElementById('pyth-mode').value, v1 = parseFloat(document.getElementById('pyth-v1').value), v2 = parseFloat(document.getElementById('pyth-v2').value);
+                if (!v1 || !v2 || v1 <= 0 || v2 <= 0) return showResult('⚠️ مقادیر مثبت وارد کنید.');
+                if (mode === 'hyp') {
+                    const c = r3(Math.sqrt(v1*v1 + v2*v2));
+                    showResult(`📐 c² = ${v1}² + ${v2}² = ${r3(v1*v1 + v2*v2)}\n✅ اندازه وتر (c): <span class='badge'>${c}</span>`, {kind:'pythagoras', params:{a:v1, b:v2, c}, is3D:false});
+                } else {
+                    if (v1 <= v2) return showResult('❌ وتر باید بزرگ‌تر از ضلع قائمه باشد.');
+                    const b = r3(Math.sqrt(v1*v1 - v2*v2));
+                    showResult(`📐 b² = ${v1}² - ${v2}² = ${r3(v1*v1 - v2*v2)}\n✅ ضلع مجهول (b): <span class='badge'>${b}</span>`, {kind:'pythagoras', params:{a:v2, b, c:v1}, is3D:false});
+                }
+            }
+            else if (id === 'g8-heron') {
+                const a = parseFloat(document.getElementById('her-a').value), b = parseFloat(document.getElementById('her-b').value), c = parseFloat(document.getElementById('her-c').value);
+                if (a + b <= c || a + c <= b || b + c <= a) return showResult('❌ با این سه عدد مثلث تشکیل نمی‌شود!');
+                const s = (a + b + c)/2, area = r3(Math.sqrt(s*(s-a)*(s-b)*(s-c)));
+                showResult(`🔹 نصف محیط (s): ${s}\n✅ مساحت مثلث با فرمول هرون: <span class='badge'>${area}</span>`, {kind:'heron', params:{a,b,c}, is3D:false});
+            }
+            else if (id === 'g8-alg') {
+                const raw = document.getElementById('g8-expr').value.trim();
+                showResult(`🔹 عبارت ورودی: <span dir='ltr'>${raw}</span>\n✅ شکل ساده شده: <span class='badge' dir='ltr'>${simplifyAlgebra(raw)}</span>`);
+            }
+            else if (id === 'g8-stat') {
+                const nums = document.getElementById('stat-list').value.split(',').map(x => parseFloat(x.trim())).filter(x => !isNaN(x));
+                if (!nums.length) return showResult('⚠️ تعدادی عدد با کاما وارد کنید.');
+                const sorted = [...nums].sort((a,b) => a - b);
+                const sum = nums.reduce((a,b) => a + b, 0);
+                const mean = r3(sum / nums.length);
+                const mid = Math.floor(sorted.length / 2);
+                const median = sorted.length % 2 !== 0 ? sorted[mid] : r3((sorted[mid-1] + sorted[mid]) / 2);
+                const range = r3(sorted[sorted.length - 1] - sorted[0]);
+                const freq = {}; let maxF = 0;
+                nums.forEach(n => { freq[n] = (freq[n] || 0) + 1; if (freq[n] > maxF) maxF = freq[n]; });
+                const modes = Object.keys(freq).filter(k => freq[k] === maxF);
+                showResult(`📊 داده‌های مرتب‌شده: ${sorted.join(' ، ')}\n✅ میانگین: <span class='badge'>${mean}</span>\n✅ میانه: <span class='badge'>${median}</span>\n✅ مد (نما): <span class='badge'>${maxF > 1 ? modes.join(' و ') : 'ندارد'}</span>\n✅ دامنه تغییرات: <span class='badge'>${range}</span>`);
+            }
+            else if (id === 'g8-cyl') {
+                const r = parseFloat(document.getElementById('cyl-r').value), h = parseFloat(document.getElementById('cyl-h').value);
+                if (!r || !h) return showResult('⚠️ شعاع و ارتفاع را وارد کنید.');
+                const vol = r3(pi * r * r * h), lat = r3(2 * pi * r * h);
+                showResult(`🛢️ حجم استوانه (πr²h): <span class='badge'>${vol}</span>\n🔹 مساحت جانبی: <span class='badge'>${lat}</span>\n🔹 مساحت کل: <span class='badge'>${r3(lat + 2*pi*r*r)}</span>`, {kind:'cylinder', params:{r,h}, is3D:true});
+            }
+            else if (id === 'g9-id') {
+                const t = document.getElementById('id9-type').value, a = parseFloat(document.getElementById('id9-a').value), b = parseFloat(document.getElementById('id9-b').value);
+                if (isNaN(a) || isNaN(b)) return showResult('⚠️ مقادیر a و b را وارد کنید.');
+                if (t === 'sq_sum') showResult(`⚡ فرمول: (ax + b)² = a²x² + 2abx + b²\n✅ حاصل بسط: <span class='badge' dir='ltr'>${a*a}x² + ${2*a*b}x + ${b*b}</span>`);
+                else if (t === 'sq_diff') showResult(`⚡ فرمول: (ax - b)² = a²x² - 2abx + b²\n✅ حاصل بسط: <span class='badge' dir='ltr'>${a*a}x² - ${2*a*b}x + ${b*b}</span>`);
+                else if (t === 'conj') showResult(`⚡ اتحاد مزدوج: (ax + b)(ax - b) = a²x² - b²\n✅ حاصل: <span class='badge' dir='ltr'>${a*a}x² - ${b*b}</span>`);
+                else showResult(`⚡ اتحاد جمله مشترک: (x + a)(x + b) = x² + (a+b)x + ab\n✅ حاصل: <span class='badge' dir='ltr'>x² + (${a+b})x + (${a*b})</span>`);
+            }
+            else if (id === 'g9-quad') {
+                const a = parseFloat(document.getElementById('qa').value), b = parseFloat(document.getElementById('qb').value), c = parseFloat(document.getElementById('qc').value);
+                if (!a) return showResult('⚠️ ضریب a نباید صفر باشد.');
+                const delta = b*b - 4*a*c;
+                let roots = '';
+                if (delta > 0) {
+                    const x1 = r3((-b + Math.sqrt(delta))/(2*a)), x2 = r3((-b - Math.sqrt(delta))/(2*a));
+                    roots = `✅ دارای دو ریشه حقیقی: <span class='badge' dir='ltr'>x₁ = ${x1} , x₂ = ${x2}</span>`;
+                } else if (delta === 0) {
+                    roots = `✅ دارای یک ریشه مضاعف: <span class='badge' dir='ltr'>x = ${r3(-b/(2*a))}</span>`;
+                } else {
+                    roots = `❌ دلتا منفی است؛ معادله ریشه حقیقی ندارد.`;
+                }
+                showResult(`📈 محاسبه دلتا (Δ = b² - 4ac): <span class='badge'>Δ = ${r3(delta)}</span>\n${roots}`, {kind:'parabola', params:{a,b,c}, is3D:false});
+            }
+            else if (id === 'g9-sys') {
+                const a1 = parseFloat(document.getElementById('sa1').value), b1 = parseFloat(document.getElementById('sb1').value), c1 = parseFloat(document.getElementById('sc1').value);
+                const a2 = parseFloat(document.getElementById('sa2').value), b2 = parseFloat(document.getElementById('sb2').value), c2 = parseFloat(document.getElementById('sc2').value);
+                const det = a1*b2 - a2*b1;
+                if (det === 0) return showResult('⚠️ دو خط موازی یا منطبق هستند (دستگاه جواب یکتا ندارد).');
+                const x = r3((c1*b2 - c2*b1)/det), y = r3((a1*c2 - a2*c1)/det);
+                showResult(`🔀 حل دستگاه معادلات:\n✅ مقدار مجهول x: <span class='badge'>${x}</span>\n✅ مقدار مجهول y: <span class='badge'>${y}</span>\n📍 نقطه برخورد دو خط: <span dir='ltr'>(${x}, ${y})</span>`, {kind:'system', params:{a1,b1,c1,a2,b2,c2,x,y}, is3D:false});
+            }
+            else if (id === 'g9-line') {
+                const x1 = parseFloat(document.getElementById('lx1').value), y1 = parseFloat(document.getElementById('ly1').value);
+                const x2 = parseFloat(document.getElementById('lx2').value), y2 = parseFloat(document.getElementById('ly2').value);
+                if (x1 === x2) return showResult(`📏 خط عمودی است و معادله آن: <span class='badge' dir='ltr'>x = ${x1}</span>`);
+                const m = r3((y2 - y1)/(x2 - x1)), h = r3(y1 - m*x1);
+                showResult(`📏 شیب خط (m): <span class='badge'>${m}</span>\n🔹 عرض از مبدأ (h): <span class='badge'>${h}</span>\n✅ معادله خط: <span class='badge' dir='ltr'>y = ${m}x + (${h})</span>`, {kind:'line', params:{m, h}, is3D:false});
+            }
+            else if (id === 'g9-3d') {
+                const s = document.getElementById('g9-shape').value;
+                if (s === 'sphere') {
+                    const r = parseFloat(document.getElementById('d9-r').value);
+                    showResult(`🌐 حجم کره (⁴⁄₃πr³): <span class='badge'>${r3((4/3)*pi*r**3)}</span>\n✅ مساحت رویه کره (4πr²): <span class='badge'>${r3(4*pi*r*r)}</span>`, {kind:'sphere', params:{r}, is3D:true});
+                } else if (s === 'cone') {
+                    const r = parseFloat(document.getElementById('d9-r').value), h = parseFloat(document.getElementById('d9-h').value);
+                    showResult(`🍦 حجم مخروط (⅓πr²h): <span class='badge'>${r3((1/3)*pi*r*r*h)}</span>`, {kind:'cone', params:{r,h}, is3D:true});
+                } else {
+                    const a = parseFloat(document.getElementById('d9-a').value), h = parseFloat(document.getElementById('d9-h').value);
+                    showResult(`🔺 حجم هرم (⅓ × مساحت قاعده × ارتفاع): <span class='badge'>${r3((1/3)*a*a*h)}</span>`, {kind:'pyramid', params:{a,h}, is3D:true});
+                }
+            }
+            else if (id === 'gf-seq') {
+                const t = document.getElementById('seq-type').value, a1 = parseFloat(document.getElementById('seq-a1').value), d = parseFloat(document.getElementById('seq-d').value), n = parseInt(document.getElementById('seq-n').value);
+                if (t === 'arith') {
+                    const an = a1 + (n - 1)*d, sum = (n/2)*(a1 + an);
+                    showResult(`🧩 جمله ${n}ام دنباله حسابی: <span class='badge'>${r3(an)}</span>\n✅ مجموع ${n} جمله اول: <span class='badge'>${r3(sum)}</span>`);
+                } else if (t === 'geom') {
+                    const an = a1 * Math.pow(d, n - 1);
+                    showResult(`🧩 جمله ${n}ام دنباله هندسی: <span class='badge'>${r3(an)}</span>`);
+                } else {
+                    const tri = (n * (n + 1)) / 2;
+                    showResult(`🤝 تعداد دست دادن‌های ${n} نفر یا جمله ${n}ام اعداد مثلثی: <span class='badge'>${tri}</span>`);
+                }
+            }
+            else if (id === 'gf-cube') {
+                const t = document.getElementById('cube-id-type').value, a = parseFloat(document.getElementById('cid-a').value), b = parseFloat(document.getElementById('cid-b').value);
+                if (t === 'cube_sum') showResult(`💎 (a + b)³ = a³ + 3a²b + 3ab² + b³\n✅ مقدار عددی (${a} + ${b})³: <span class='badge'>${r3((a+b)**3)}</span>`);
+                else if (t === 'cube_diff') showResult(`💎 (a - b)³ = a³ - 3a²b + 3ab² - b³\n✅ مقدار عددی (${a} - ${b})³: <span class='badge'>${r3((a-b)**3)}</span>`);
+                else if (t === 'sum_cubes') showResult(`💎 اتحاد چاق و لاغر: a³ + b³ = (a + b)(a² - ab + b²)\n✅ مقدار عددی: <span class='badge'>${r3(a**3 + b**3)}</span>`);
+                else showResult(`💎 اتحاد چاق و لاغر: a³ - b³ = (a - b)(a² + ab + b²)\n✅ مقدار عددی: <span class='badge'>${r3(a**3 - b**3)}</span>`);
+            }
+            else if (id === 'gf-comb') {
+                const n = parseInt(document.getElementById('comb-n').value), r = parseInt(document.getElementById('comb-r').value) || 2;
+                const fact = x => x <= 1 ? 1 : x * fact(x - 1);
+                const comb = fact(n) / (fact(r) * fact(n - r));
+                const perm = fact(n) / fact(n - r);
+                const diags = (n * (n - 3)) / 2;
+                showResult(`🎲 انتخاب ${r} از ${n} (ترکیب): <span class='badge'>${comb} حالت</span>\n🔀 جایگشت ${r} از ${n} (با ترتیب): <span class='badge'>${perm} حالت</span>\n🔷 تعداد کل قطرهای یک ${n}-ضلعی: <span class='badge'>${diags} قطر</span>\n📦 تعداد زیرمجموعه‌ها: <span class='badge'>${Math.pow(2, n)}</span>`);
+            }
+            else if (id === 'gf-thales') {
+                const ad = parseFloat(document.getElementById('th-ad').value), db = parseFloat(document.getElementById('th-db').value), ae = parseFloat(document.getElementById('th-ae').value);
+                const ec = r3((db * ae) / ad);
+                showResult(`📐 طبق قضیه تالس: AD / DB = AE / EC\n✅ اندازه قطعه مجهول EC: <span class='badge'>${ec}</span>\n🔹 نسبت تشابه مثلث کوچک به بزرگ: <span class='badge'>${r3(ad / (ad + db))}</span>`);
+            }
+            else if (id === 'gf-rad') {
+                const a = parseFloat(document.getElementById('rad-a').value), b = parseFloat(document.getElementById('rad-b').value), c = parseFloat(document.getElementById('rad-c').value);
+                if (b === c || b < 0 || c < 0) return showResult('⚠️ مقادیر زیر رادیکال باید نامنفی و نامساوی باشند.');
+                const denom = b - c;
+                showResult(`√ ضرب صورت و مخرج در مزدوج مخرج (√${b} - √${c}):\n🔹 مخرج گویا شده: ${b} - ${c} = ${denom}\n✅ کسر گویا شده: <span class='badge' dir='ltr'>[ ${a}(√${b} - √${c}) ] / ${denom}</span>`);
+            }
+        }
+
+        const questionBank = [
+            { lvl: '7', tag: '📘 پایه هفتم • اعداد اول', q: 'کدام یک از اعداد زیر «اول» است؟', opts: ['۵۱', '۸۷', '۹۷', '۹۱'], ans: 2 },
+            { lvl: '7', tag: '📘 پایه هفتم • ب.م.م و ک.م.م', q: 'اگر ب.م.م دو عدد ۶ و ک.م.م آن‌ها ۷۲ باشد، حاصل‌ضرب آن دو عدد کدام است؟', opts: ['۴۳۲', '۷۸', '۱۲', '۲۱۶'], ans: 0 },
+            { lvl: '7', tag: '📘 پایه هفتم • معادله', q: 'جواب معادله 4x - 7 = 2x + 9 کدام است؟', opts: ['x = 1', 'x = 8', 'x = 2', 'x = -8'], ans: 1 },
+            { lvl: '7', tag: '📘 پایه هفتم • بردار', q: 'اگر نقطه A(2, -3) با بردار [-4, 5] انتقال یابد، مختصات نقطه جدید چیست؟', opts: ['(-2, 2)', '(6, -8)', '(-2, -8)', '(2, 2)'], ans: 0 },
+            { lvl: '8', tag: '📗 پایه هشتم • قضیه فیثاغورس', q: 'در یک مثلث قائم‌الزاویه، اگر وتر ۱۳ و یک ضلع قائمه ۵ باشد، ضلع دیگر چقدر است؟', opts: ['۸', '۱۲', '۱۰', '۱۴'], ans: 1 },
+            { lvl: '8', tag: '📗 پایه هشتم • جبر', q: 'ساده‌شده عبارت 3(2x - 4) - 5x + 15 کدام است؟', opts: ['x + 3', '11x + 3', 'x - 27', 'x + 11'], ans: 0 },
+            { lvl: '8', tag: '📗 پایه هشتم • آمار و احتمال', q: 'در پرتاب یک تاس سالم، احتمال اینکه عدد رو شده «اول» باشد چقدر است؟', opts: ['یک دوم (۳/۶)', 'یک سوم (۲/۶)', 'دو سوم (۴/۶)', 'یک ششم'], ans: 0 },
+            { lvl: '8', tag: '📗 پایه هشتم • هندسه', q: 'مساحت لوزی به قطرهای ۸ و ۱۰ سانتی‌متر برابر با چند سانتی‌متر مربع است؟', opts: ['۸۰', '۴۰', '۱۸', '۳۶'], ans: 1 },
+            { lvl: '9', tag: '📙 پایه نهم • اتحادها', q: 'حاصل عبارت (3x - 2y)(3x + 2y) کدام است؟', opts: ['9x² - 4y²', '9x² + 4y²', '3x² - 2y²', '9x² - 12xy + 4y²'], ans: 0 },
+            { lvl: '9', tag: '📙 پایه نهم • معادله درجه دوم', q: 'دلتای معادله x² - 6x + 9 = 0 برابر با چه عددی است؟', opts: ['صفر (ریشه مضاعف)', '۳۶', '۱۸', 'منفی ۹'], ans: 0 },
+            { lvl: '9', tag: '📙 پایه نهم • معادله خط', q: 'شیب خطی که از مبدأ مختصات و نقطه (3, 12) می‌گذرد کدام است؟', opts: ['۴', '۳', '۱۲', 'یک چهارم'], ans: 0 },
+            { lvl: '9', tag: '📙 پایه نهم • احجام', q: 'نسبت حجم مخروط به حجم استوانه‌ای با همان شعاع و ارتفاع چقدر است؟', opts: ['یک سوم', 'یک دوم', 'برابر است', 'دو سوم'], ans: 0 },
+            { lvl: 'gifted', tag: '💎 تیزهوشان و انرژی اتمی • ترکیبیات', q: 'در یک جلسه ۱۰ نفره، اگر همه با هم دست بدهند، چند بار دست دادن انجام می‌شود؟', opts: ['۴۵ بار', '۹۰ بار', '۱۰۰ بار', '۵۰ بار'], ans: 0 },
+            { lvl: 'gifted', tag: '💎 تیزهوشان و انرژی اتمی • هندسه', q: 'یک ۹-ضلعی محدب چند قطر دارد؟', opts: ['۲۷ قطر', '۳۶ قطر', '۵۴ قطر', '۱۸ قطر'], ans: 0 },
+            { lvl: 'gifted', tag: '💎 تیزهوشان و انرژی اتمی • اتحاد تکمیلی', q: 'اگر a + b = 5 و ab = 6 باشد، مقدار a³ + b³ کدام است؟', opts: ['۳۵', '۱۲۵', '۶۵', '۹۵'], ans: 0 },
+            { lvl: 'gifted', tag: '💎 تیزهوشان و انرژی اتمی • دنباله‌ها', q: 'جمله بیستم دنباله حسابی 3, 7, 11, 15, ... کدام است؟', opts: ['۷۹', '۸۳', '۷۵', '۸۰'], ans: 0 }
+        ];
+
+        let currentQ = null;
+        let answered = false;
+
+        function generateQuestion() {
+            answered = false;
+            document.getElementById('quiz-feedback').innerText = '';
+            const lvl = document.getElementById('quiz-level').value;
+            const pool = lvl === 'all' ? questionBank : questionBank.filter(x => x.lvl === lvl);
+            currentQ = pool[Math.floor(Math.random() * pool.length)];
+            document.getElementById('quiz-tag').innerText = currentQ.tag;
+            document.getElementById('quiz-question').innerText = currentQ.q;
+            const optBox = document.getElementById('quiz-options');
+            optBox.innerHTML = '';
+            currentQ.opts.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(idx, btn);
+                optBox.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(idx, btn) {
+            if (answered) return;
+            answered = true;
+            const allBtns = document.querySelectorAll('.opt-btn');
+            if (idx === currentQ.ans) {
+                btn.classList.add('correct');
+                streak++;
+                const bonus = 25 + streak * 5;
+                addXP(bonus);
+                playTone(780, 'sine', 0.2);
+                document.getElementById('quiz-feedback').innerHTML = `<span style="color:var(--success)">🎉 آفرین! پاسخ کاملاً درست است (+${bonus} امتیاز XP)</span>`;
+            } else {
+                btn.classList.add('wrong');
+                allBtns[currentQ.ans].classList.add('correct');
+                streak = 0;
+                playTone(220, 'sawtooth', 0.25);
+                document.getElementById('quiz-feedback').innerHTML = `<span style="color:var(--danger)">❌ اشتباه بود! گزینه سبز رنگ پاسخ صحیح است.</span>`;
+            }
+            document.getElementById('streak-badge').innerText = `🔥 زنجیره پاسخ درست: ${streak}`;
+        }
+
+        render3DFields('g7');
+        render3DFields('g9');
+        renderG8Fields();
+    </script>
+</body>
+</html>
