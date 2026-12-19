@@ -6,166 +6,359 @@
   <title>آزمایشگاه جامع ریاضی | دبیرستان انرژی اتمی بندرعباس</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0ea5e9">
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-2: #334155;
+      --bg-main: #060b19;
+      --bg-glow-1: rgba(14, 165, 233, 0.22);
+      --bg-glow-2: rgba(139, 92, 246, 0.22);
+      --surface: rgba(15, 23, 42, 0.72);
+      --surface-hover: rgba(30, 41, 59, 0.85);
+      --card-border: rgba(255, 255, 255, 0.12);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --primary: #0ea5e9;
+      --primary: #38bdf8;
+      --primary-grad: linear-gradient(135deg, #0ea5e9, #6366f1);
       --accent: #10b981;
+      --accent-grad: linear-gradient(135deg, #10b981, #059669);
       --warning: #f59e0b;
       --danger: #ef4444;
-      --border: rgba(255, 255, 255, 0.1);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
+
     [data-theme="light"] {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --surface-2: #e2e8f0;
+      --bg-main: #f0f4f8;
+      --bg-glow-1: rgba(14, 165, 233, 0.12);
+      --bg-glow-2: rgba(99, 102, 241, 0.12);
+      --surface: rgba(255, 255, 255, 0.85);
+      --surface-hover: rgba(241, 245, 249, 0.95);
+      --card-border: rgba(15, 23, 42, 0.1);
       --text: #0f172a;
       --muted: #475569;
-      --border: rgba(15, 23, 42, 0.12);
+      --primary: #0284c7;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Vazirmatn, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.7; padding-bottom: 40px; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 15% 15%, var(--bg-glow-1), transparent 40%),
+        radial-gradient(circle at 85% 80%, var(--bg-glow-2), transparent 40%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
     header {
       background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 16px 24px;
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 100;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      background: var(--primary-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.3px;
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
       gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
     }
-    .brand h1 { font-size: 1.15rem; color: var(--primary); }
-    .brand p { font-size: 0.78rem; color: var(--muted); }
-    .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
     .badge {
-      background: rgba(14, 165, 233, 0.15);
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       color: var(--primary);
-      padding: 5px 12px;
-      border-radius: 20px;
-      font-size: 0.82rem;
-      font-weight: bold;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
     }
+
     button {
-      background: var(--primary);
+      background: var(--primary-grad);
       color: #fff;
       border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
+      padding: 9px 16px;
+      border-radius: 10px;
       cursor: pointer;
-      font-size: 0.88rem;
-      transition: 0.2s;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
     }
-    button:hover { opacity: 0.9; transform: translateY(-1px); }
-    button.secondary { background: var(--surface-2); color: var(--text); }
-    button.success { background: var(--accent); }
-    .container { max-width: 1100px; margin: 20px auto; padding: 0 15px; }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.4);
+    }
+
+    button:active { transform: translateY(0); }
+
+    button.secondary {
+      background: var(--surface-hover);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      box-shadow: none;
+    }
+
+    button.success {
+      background: var(--accent-grad);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 28px auto;
+      padding: 0 18px;
+    }
+
     .tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-    .tab-btn {
+      gap: 10px;
+      margin-bottom: 24px;
       background: var(--surface);
+      padding: 8px;
+      border-radius: 16px;
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+    }
+
+    .tab-btn {
+      flex: 1 1 auto;
+      background: transparent;
       color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 9px 15px;
-      border-radius: 10px;
+      border: none;
+      box-shadow: none;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-weight: 600;
     }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      transform: none;
+    }
+
     .tab-btn.active {
-      background: var(--primary);
+      background: var(--primary-grad);
       color: #fff;
-      border-color: var(--primary);
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
     }
+
     .panel { display: none; }
-    .panel.active { display: block; animation: fadeIn 0.25s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .panel.active {
+      display: block;
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
     }
+
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
-    .card h2, .card h3 { font-size: 1.05rem; margin-bottom: 10px; color: var(--primary); }
-    label { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .card h2, .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
     input, select {
       width: 100%;
-      padding: 8px 10px;
-      margin-top: 4px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
+      padding: 10px 14px;
+      margin-top: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: rgba(0, 0, 0, 0.22);
       color: var(--text);
-      font-size: 0.9rem;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
     }
+
+    [data-theme="light"] input, [data-theme="light"] select {
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+    }
+
     .result-box {
-      margin-top: 12px;
-      padding: 12px;
+      margin-top: 16px;
+      padding: 14px;
       background: rgba(16, 185, 129, 0.12);
       border-right: 4px solid var(--accent);
-      border-radius: 8px;
-      font-size: 0.9rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
     }
+
     .proof-step {
-      padding: 10px;
-      margin-top: 8px;
-      background: var(--bg);
-      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 10px;
       border-right: 3px solid var(--primary);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
+
+    [data-theme="light"] .proof-step {
+      background: rgba(15, 23, 42, 0.04);
+    }
+
     .quiz-opt {
       display: block;
       width: 100%;
       text-align: right;
-      margin-top: 8px;
-      background: var(--bg);
+      margin-top: 10px;
+      background: rgba(0, 0, 0, 0.2);
       color: var(--text);
-      border: 1px solid var(--border);
-      padding: 10px;
+      border: 1px solid var(--card-border);
+      box-shadow: none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 500;
     }
-    .quiz-opt.correct { background: rgba(16, 185, 129, 0.25); border-color: var(--accent); }
-    .quiz-opt.wrong { background: rgba(239, 68, 68, 0.25); border-color: var(--danger); }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
-    th, td { padding: 10px; text-align: right; border-bottom: 1px solid var(--border); }
-    th { color: var(--primary); }
-    canvas { width: 100%; max-width: 420px; background: #020617; border-radius: 12px; display: block; margin: 10px auto; cursor: grab; }
+
+    [data-theme="light"] .quiz-opt {
+      background: rgba(15, 23, 42, 0.03);
+    }
+
+    .quiz-opt:hover {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--primary);
+    }
+
+    .quiz-opt.correct {
+      background: rgba(16, 185, 129, 0.25) !important;
+      border-color: var(--accent) !important;
+    }
+
+    .quiz-opt.wrong {
+      background: rgba(239, 68, 68, 0.25) !important;
+      border-color: var(--danger) !important;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: right;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    th {
+      color: var(--primary);
+      font-weight: 700;
+      background: rgba(14, 165, 233, 0.08);
+    }
+
+    canvas {
+      width: 100%;
+      max-width: 440px;
+      background: radial-gradient(circle, #0f172a, #020617);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      display: block;
+      margin: 14px auto;
+      cursor: grab;
+      box-shadow: inset 0 0 24px rgba(14, 165, 233, 0.15);
+    }
+    canvas:active { cursor: grabbing; }
   </style>
 </head>
 <body>
 
 <header>
   <div class="brand">
-    <h1>آزمایشگاه جامع ریاضی خوارزمی</h1>
+    <h1>⚡ آزمایشگاه جامع ریاضی خوارزمی</h1>
     <p>دبیرستان متوسطه اول انرژی اتمی بندرعباس | گروه سعید اعرابیان و استاد ذاکری</p>
   </div>
   <div class="header-actions">
-    <span class="badge" id="xpDisplay">امتیاز: 0 XP</span>
+    <span class="badge" id="xpDisplay">⭐ امتیاز: 0 XP</span>
     <button id="installBtn" class="success" style="display:none;">📲 نصب اپلیکیشن</button>
-    <button class="secondary" onclick="toggleTheme()">تغییر تم</button>
+    <button class="secondary" onclick="toggleTheme()">🌙 تغییر تم</button>
   </div>
 </header>
 
 <div class="container">
   <div class="tabs">
-    <button class="tab-btn active" onclick="openTab('textbook', this)">کتاب درسی (هفتم تا نهم)</button>
-    <button class="tab-btn" onclick="openTab('proofs', this)">اثبات‌های ریاضی</button>
-    <button class="tab-btn" onclick="openTab('lab3d', this)">آزمایشگاه سه‌بعدی</button>
-    <button class="tab-btn" onclick="openTab('arena', this)">میدان نبرد تیزهوشان</button>
-    <button class="tab-btn" onclick="openTab('leaderboard', this)">لیدربورد آنلاین</button>
+    <button class="tab-btn active" onclick="openTab('textbook', this)">📘 کتاب درسی</button>
+    <button class="tab-btn" onclick="openTab('proofs', this)">📐 اثبات‌های ریاضی</button>
+    <button class="tab-btn" onclick="openTab('lab3d', this)">🧊 آزمایشگاه سه‌بعدی</button>
+    <button class="tab-btn" onclick="openTab('arena', this)">⚔️ میدان نبرد تیزهوشان</button>
+    <button class="tab-btn" onclick="openTab('leaderboard', this)">🏆 لیدربورد آنلاین</button>
   </div>
 
   <div id="textbook" class="panel active">
@@ -176,8 +369,8 @@
         <input type="number" id="g7a" value="24">
         <label>عدد دوم</label>
         <input type="number" id="g7b" value="36">
-        <button style="margin-top:10px;width:100%;" onclick="calcG7()">محاسبه</button>
-        <div class="result-box" id="g7res">نتیجه اینجا نمایش داده می‌شود.</div>
+        <button style="margin-top:14px;width:100%;" onclick="calcG7()">محاسبه دقیق</button>
+        <div class="result-box" id="g7res">نتیجه محاسبه اینجا نمایش داده می‌شود.</div>
       </div>
 
       <div class="card">
@@ -188,20 +381,20 @@
         <input type="number" id="g8b" value="4">
         <label>تعداد اضلاع چندضلعی منتظم (n)</label>
         <input type="number" id="g8n" value="6">
-        <button style="margin-top:10px;width:100%;" onclick="calcG8()">محاسبه</button>
-        <div class="result-box" id="g8res">نتیجه اینجا نمایش داده می‌شود.</div>
+        <button style="margin-top:14px;width:100%;" onclick="calcG8()">محاسبه دقیق</button>
+        <div class="result-box" id="g8res">نتیجه محاسبه اینجا نمایش داده می‌شود.</div>
       </div>
 
       <div class="card">
-        <h3>پایه نهم: معادله خط و دلتا (معادله درجه ۲)</h3>
+        <h3>پایه نهم: حل معادله درجه ۲ (دلتا)</h3>
         <label>ضریب a (در ax² + bx + c = 0)</label>
         <input type="number" id="g9a" value="1">
         <label>ضریب b</label>
         <input type="number" id="g9b" value="-5">
         <label>ضریب c</label>
         <input type="number" id="g9c" value="6">
-        <button style="margin-top:10px;width:100%;" onclick="calcG9()">حل معادله</button>
-        <div class="result-box" id="g9res">نتیجه اینجا نمایش داده می‌شود.</div>
+        <button style="margin-top:14px;width:100%;" onclick="calcG9()">حل معادله</button>
+        <div class="result-box" id="g9res">نتیجه محاسبه اینجا نمایش داده می‌شود.</div>
       </div>
     </div>
   </div>
@@ -212,19 +405,19 @@
         <h3>اثبات ۱: مجموع زوایای داخلی مثلث (هفتم)</h3>
         <div class="proof-step">۱. خطی موازی با قاعده از رأس بالایی مثلث رسم می‌کنیم.</div>
         <div class="proof-step">۲. زوایای متبادل داخلی با زوایای پایینی مثلث برابرند.</div>
-        <div class="proof-step">۳. هر سه زاویه روی یک خط راست قرار می‌گیرند پس مجموعشان 180° است.</div>
+        <div class="proof-step">۳. هر سه زاویه روی یک خط راست قرار می‌گیرند، پس مجموعشان 180° است.</div>
       </div>
 
       <div class="card">
         <h3>اثبات ۲: قضیه فیثاغورس (هشتم)</h3>
         <div class="proof-step">۱. یک مربع بزرگ به ضلع (a + b) رسم می‌کنیم.</div>
         <div class="proof-step">۲. درون آن ۴ مثلث قائم‌الزاویه هم‌نهشت و یک مربع مرکزی به ضلع c قرار می‌دهیم.</div>
-        <div class="proof-step">۳. (a + b)² = c² + 4(½ab) ⟹ a² + 2ab + b² = c² + 2ab ⟹ a² + b² = c².</div>
+        <div class="proof-step">۳. (a + b)² = c² + 4(½ab) ⟹ a² + b² = c².</div>
       </div>
 
       <div class="card">
         <h3>اثبات ۳: مجموع اعداد 1 تا n (فرمول گاوس)</h3>
-        <div class="proof-step">۱. S = 1 + 2 + ... + n را یک بار برعکس می‌نویسیم: S = n + (n-1) + ... + 1</div>
+        <div class="proof-step">۱. S = 1 + 2 + ... + n را یک بار برعکس می‌نویسیم.</div>
         <div class="proof-step">۲. دو رابطه را با هم جمع می‌کنیم: 2S = n(n + 1)</div>
         <div class="proof-step">۳. پس حاصل جمع برابر است با: S = n(n + 1) ÷ 2.</div>
       </div>
@@ -233,23 +426,23 @@
         <h3>اثبات ۴: گنگ بودن جذر 2 (پیشرفته / نهم)</h3>
         <div class="proof-step">۱. فرض خلف: √2 = p/q (ساده‌شده، بدون عامل مشترک).</div>
         <div class="proof-step">۲. با به توان دو رساندن: 2q² = p² پس p زوج است (p = 2k).</div>
-        <div class="proof-step">۳. جایگذاری: 2q² = 4k² ⟹ q² = 2k² پس q هم زوج است (تناقض!).</div>
+        <div class="proof-step">۳. جایگذاری: q² = 2k² پس q هم زوج است (تناقض!).</div>
       </div>
     </div>
   </div>
 
   <div id="lab3d" class="panel">
     <div class="card" style="text-align:center;">
-      <h2>مکعب سه‌بعدی تعاملی (با موس یا انگشت بچرخانید)</h2>
-      <canvas id="canvas3d" width="400" height="320"></canvas>
-      <p style="font-size:0.85rem;color:var(--muted);">شبیه ساز حجم و یال‌های مکعب در فضا برای درک بهتر هندسه فضایی نهم و هشتم</p>
+      <h2 style="justify-content:center;">مکعب سه‌بعدی تعاملی (با موس یا انگشت بچرخانید)</h2>
+      <canvas id="canvas3d" width="420" height="330"></canvas>
+      <p style="font-size:0.88rem;color:var(--muted);">شبیه‌ساز حجم و یال‌های مکعب در فضا برای درک بهتر هندسه فضایی</p>
     </div>
   </div>
 
   <div id="arena" class="panel">
     <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <h2>میدان نبرد سوالات تیزهوشان و پیشرفته</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+        <h2 style="margin:0;">میدان نبرد سوالات تیزهوشان و پیشرفته</h2>
         <select id="levelFilter" style="width:auto;" onchange="loadQuestions()">
           <option value="همه">همه سطوح</option>
           <option value="هفتم">هفتم</option>
@@ -258,16 +451,16 @@
           <option value="تیزهوشان">تیزهوشان</option>
         </select>
       </div>
-      <div id="quizBox" style="margin-top:15px;">در حال دریافت سوالات از سرور...</div>
+      <div id="quizBox">در حال بارگذاری سوالات...</div>
       <div id="quizFeedback" style="margin-top:12px;"></div>
-      <button style="margin-top:12px;" onclick="nextQuestion()">سوال بعدی</button>
+      <button style="margin-top:16px;" onclick="nextQuestion()">سوال بعدی ⬅️</button>
     </div>
   </div>
 
   <div id="leaderboard" class="panel">
     <div class="card">
-      <h2>ثبت امتیاز و تابلو برترین‌ها (متصل به بک‌اند Flask)</h2>
-      <div class="grid" style="margin-bottom:15px;">
+      <h2>ثبت امتیاز و تابلو برترین‌ها</h2>
+      <div class="grid" style="margin-bottom:16px;">
         <div>
           <label>نام و نام خانوادگی</label>
           <input type="text" id="playerName" placeholder="مثلاً: علی رضایی">
@@ -281,7 +474,7 @@
           </select>
         </div>
       </div>
-      <button class="success" onclick="submitScore()">ثبت امتیاز فعلی در سرور</button>
+      <button class="success" onclick="submitScore()">ثبت امتیاز فعلی</button>
       <table>
         <thead>
           <tr><th>رتبه</th><th>نام دانش‌آموز</th><th>پایه</th><th>امتیاز</th><th>تاریخ</th></tr>
@@ -298,12 +491,12 @@
   let qIndex = 0;
   let answered = false;
 
-  document.getElementById('xpDisplay').innerText = `امتیاز: ${xp} XP`;
+  document.getElementById('xpDisplay').innerText = `⭐ امتیاز: ${xp} XP`;
 
   function addXP(val) {
     xp += val;
     localStorage.setItem('math_xp', xp);
-    document.getElementById('xpDisplay').innerText = `امتیاز: ${xp} XP`;
+    document.getElementById('xpDisplay').innerText = `⭐ امتیاز: ${xp} XP`;
   }
 
   function toggleTheme() {
@@ -338,7 +531,7 @@
     const g = gcd(a, b);
     const l = (a && b) ? Math.abs(a * b) / g : 0;
     document.getElementById('g7res').innerHTML =
-      `ب.م.م: <b>${g}</b> | ک.م.م: <b>${l}</b><br>عدد اول (${a}): ${isPrime(a) ? 'بله' : 'خیر'}`;
+      `ب.م.م: <b>${g}</b> | ک.م.م: <b>${l}</b><br>عدد اول (${a}): <b>${isPrime(a) ? 'بله ✅' : 'خیر ❌'}</b>`;
   }
 
   function calcG8() {
@@ -371,16 +564,20 @@
   }
 
   const fallbackQuestions = [
-    { level: "تیزهوشان", topic: "نظریه اعداد", q: "باقی‌مانده تقسیم 2 به توان 100 بر 3 کدام است؟", options: ["0", "1", "2", "3"], ans: 1, explain: "توان‌های زوج 2 بر 3 باقی‌مانده 1 دارند." }
+    { level: "تیزهوشان", topic: "نظریه اعداد", q: "باقی‌مانده تقسیم 2 به توان 100 بر 3 کدام است؟", options: ["0", "1", "2", "3"], ans: 1, explain: "توان‌های زوج 2 بر 3 باقی‌مانده 1 دارند." },
+    { level: "تیزهوشان", topic: "شمارش و ترکیبیات", q: "در یک مهمانی 10 نفر هر کدام با بقیه یک بار دست می‌دهند. چند دست‌دادن انجام می‌شود؟", options: ["90", "45", "50", "100"], ans: 1, explain: "ترکیب 2 از 10 یعنی (10 × 9) ÷ 2 = 45." },
+    { level: "هشتم", topic: "فیثاغورس", q: "اگر اضلاع قائمه مثلثی 5 و 12 باشند، وتر چند است؟", options: ["11", "13", "14", "15"], ans: 1, explain: "25 + 144 = 169 و جذر آن 13 است." },
+    { level: "نهم", topic: "اتحادها", q: "اگر x + 1/x = 4 باشد، مقدار x² + 1/x² چند است؟", options: ["16", "14", "18", "12"], ans: 1, explain: "طرفین به توان 2 می‌رسند: 16 - 2 = 14." }
   ];
 
   async function loadQuestions() {
     const level = document.getElementById('levelFilter').value;
     try {
       const res = await fetch(`/api/questions?level=${encodeURIComponent(level)}`);
+      if (!res.ok) throw new Error();
       questions = await res.json();
     } catch {
-      questions = fallbackQuestions;
+      questions = level === 'همه' ? fallbackQuestions : fallbackQuestions.filter(q => q.level === level);
     }
     qIndex = 0;
     renderQuestion();
@@ -394,8 +591,8 @@
       return;
     }
     const q = questions[qIndex];
-    let html = `<p style="font-size:0.85rem;color:var(--warning);">${q.level} | ${q.topic}</p>`;
-    html += `<p style="font-size:1.05rem;margin:8px 0;"><b>${q.q}</b></p>`;
+    let html = `<p style="font-size:0.85rem;color:var(--warning);font-weight:700;">${q.level} | ${q.topic}</p>`;
+    html += `<p style="font-size:1.1rem;margin:10px 0;"><b>${q.q}</b></p>`;
     q.options.forEach((opt, i) => {
       html += `<button class="quiz-opt" onclick="checkAns(${i}, this)">${opt}</button>`;
     });
@@ -410,11 +607,11 @@
     if (i === q.ans) {
       btn.classList.add('correct');
       addXP(20);
-      document.getElementById('quizFeedback').innerHTML = `<div class="result-box">آفرین! (+20 XP)<br>${q.explain}</div>`;
+      document.getElementById('quizFeedback').innerHTML = `<div class="result-box">🎉 آفرین! (+20 XP)<br>${q.explain}</div>`;
     } else {
       btn.classList.add('wrong');
       btns[q.ans].classList.add('correct');
-      document.getElementById('quizFeedback').innerHTML = `<div class="result-box" style="border-color:var(--danger);">${q.explain}</div>`;
+      document.getElementById('quizFeedback').innerHTML = `<div class="result-box" style="border-color:var(--danger);background:rgba(239,68,68,0.12);">❌ ${q.explain}</div>`;
     }
   }
 
@@ -433,7 +630,7 @@
         `<tr><td>${idx + 1}</td><td>${row.name}</td><td>${row.grade}</td><td><b>${row.xp}</b></td><td>${row.date}</td></tr>`
       ).join('');
     } catch {
-      tbody.innerHTML = '<tr><td colspan="5">برای مشاهده لیدربورد آنلاین، سرور بک‌اند را اجرا کنید.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="5">برای مشاهده لیدربورد آنلاین، سرور بک‌اند (Render یا Flask) باید فعال باشد.</td></tr>';
     }
   }
 
@@ -466,17 +663,20 @@
       let z1 = z * Math.cos(angleY) + x * Math.sin(angleY);
       let y1 = y * Math.cos(angleX) - z1 * Math.sin(angleX);
       let z2 = z1 * Math.cos(angleX) + y * Math.sin(angleX);
-      const scale = 220 / (z2 + 4);
+      const scale = 230 / (z2 + 4);
       return [canvas.width / 2 + x1 * scale, canvas.height / 2 + y1 * scale];
     });
     ctx.strokeStyle = '#38bdf8';
-    ctx.lineWidth = 2.5;
+    ctx.lineWidth = 3;
+    ctx.shadowColor = '#38bdf8';
+    ctx.shadowBlur = 10;
     edges.forEach(([a, b]) => {
       ctx.beginPath();
       ctx.moveTo(proj[a][0], proj[a][1]);
       ctx.lineTo(proj[b][0], proj[b][1]);
       ctx.stroke();
     });
+    ctx.shadowBlur = 0;
   }
   canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
   window.addEventListener('pointerup', () => dragging = false);
