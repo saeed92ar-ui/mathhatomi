@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آزمایشگاه جامع ریاضی | دبیرستان انرژی اتمی بندرعباس</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0ea5e9">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #0ea5e9;
+      --accent: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Vazirmatn, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.7; padding-bottom: 40px; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand h1 { font-size: 1.15rem; color: var(--primary); }
+    .brand p { font-size: 0.78rem; color: var(--muted); }
+    .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .badge {
+      background: rgba(14, 165, 233, 0.15);
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: bold;
+    }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: 0.2s;
+    }
+    button:hover { opacity: 0.9; transform: translateY(-1px); }
+    button.secondary { background: var(--surface-2); color: var(--text); }
+    button.success { background: var(--accent); }
+    .container { max-width: 1100px; margin: 20px auto; padding: 0 15px; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 9px 15px;
+      border-radius: 10px;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card h2, .card h3 { font-size: 1.05rem; margin-bottom: 10px; color: var(--primary); }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      margin-top: 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+    .result-box {
+      margin-top: 12px;
+      padding: 12px;
+      background: rgba(16, 185, 129, 0.12);
+      border-right: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .proof-step {
+      padding: 10px;
+      margin-top: 8px;
+      background: var(--bg);
+      border-radius: 8px;
+      border-right: 3px solid var(--primary);
+      font-size: 0.9rem;
+    }
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: right;
+      margin-top: 8px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px;
+    }
+    .quiz-opt.correct { background: rgba(16, 185, 129, 0.25); border-color: var(--accent); }
+    .quiz-opt.wrong { background: rgba(239, 68, 68, 0.25); border-color: var(--danger); }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+    th, td { padding: 10px; text-align: right; border-bottom: 1px solid var(--border); }
+    th { color: var(--primary); }
+    canvas { width: 100%; max-width: 420px; background: #020617; border-radius: 12px; display: block; margin: 10px auto; cursor: grab; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>آزمایشگاه جامع ریاضی خوارزمی</h1>
+    <p>دبیرستان متوسطه اول انرژی اتمی بندرعباس | گروه سعید اعرابیان و استاد ذاکری</p>
+  </div>
+  <div class="header-actions">
+    <span class="badge" id="xpDisplay">امتیاز: 0 XP</span>
+    <button id="installBtn" class="success" style="display:none;">📲 نصب اپلیکیشن</button>
+    <button class="secondary" onclick="toggleTheme()">تغییر تم</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab('textbook', this)">کتاب درسی (هفتم تا نهم)</button>
+    <button class="tab-btn" onclick="openTab('proofs', this)">اثبات‌های ریاضی</button>
+    <button class="tab-btn" onclick="openTab('lab3d', this)">آزمایشگاه سه‌بعدی</button>
+    <button class="tab-btn" onclick="openTab('arena', this)">میدان نبرد تیزهوشان</button>
+    <button class="tab-btn" onclick="openTab('leaderboard', this)">لیدربورد آنلاین</button>
+  </div>
+
+  <div id="textbook" class="panel active">
+    <div class="grid">
+      <div class="card">
+        <h3>پایه هفتم: ب.م.م، ک.م.م و عدد اول</h3>
+        <label>عدد اول</label>
+        <input type="number" id="g7a" value="24">
+        <label>عدد دوم</label>
+        <input type="number" id="g7b" value="36">
+        <button style="margin-top:10px;width:100%;" onclick="calcG7()">محاسبه</button>
+        <div class="result-box" id="g7res">نتیجه اینجا نمایش داده می‌شود.</div>
+      </div>
+
+      <div class="card">
+        <h3>پایه هشتم: فیثاغورس و چندضلعی منتظم</h3>
+        <label>ضلع قائمه اول (a)</label>
+        <input type="number" id="g8a" value="3">
+        <label>ضلع قائمه دوم (b)</label>
+        <input type="number" id="g8b" value="4">
+        <label>تعداد اضلاع چندضلعی منتظم (n)</label>
+        <input type="number" id="g8n" value="6">
+        <button style="margin-top:10px;width:100%;" onclick="calcG8()">محاسبه</button>
+        <div class="result-box" id="g8res">نتیجه اینجا نمایش داده می‌شود.</div>
+      </div>
+
+      <div class="card">
+        <h3>پایه نهم: معادله خط و دلتا (معادله درجه ۲)</h3>
+        <label>ضریب a (در ax² + bx + c = 0)</label>
+        <input type="number" id="g9a" value="1">
+        <label>ضریب b</label>
+        <input type="number" id="g9b" value="-5">
+        <label>ضریب c</label>
+        <input type="number" id="g9c" value="6">
+        <button style="margin-top:10px;width:100%;" onclick="calcG9()">حل معادله</button>
+        <div class="result-box" id="g9res">نتیجه اینجا نمایش داده می‌شود.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="proofs" class="panel">
+    <div class="grid">
+      <div class="card">
+        <h3>اثبات ۱: مجموع زوایای داخلی مثلث (هفتم)</h3>
+        <div class="proof-step">۱. خطی موازی با قاعده از رأس بالایی مثلث رسم می‌کنیم.</div>
+        <div class="proof-step">۲. زوایای متبادل داخلی با زوایای پایینی مثلث برابرند.</div>
+        <div class="proof-step">۳. هر سه زاویه روی یک خط راست قرار می‌گیرند پس مجموعشان 180° است.</div>
+      </div>
+
+      <div class="card">
+        <h3>اثبات ۲: قضیه فیثاغورس (هشتم)</h3>
+        <div class="proof-step">۱. یک مربع بزرگ به ضلع (a + b) رسم می‌کنیم.</div>
+        <div class="proof-step">۲. درون آن ۴ مثلث قائم‌الزاویه هم‌نهشت و یک مربع مرکزی به ضلع c قرار می‌دهیم.</div>
+        <div class="proof-step">۳. (a + b)² = c² + 4(½ab) ⟹ a² + 2ab + b² = c² + 2ab ⟹ a² + b² = c².</div>
+      </div>
+
+      <div class="card">
+        <h3>اثبات ۳: مجموع اعداد 1 تا n (فرمول گاوس)</h3>
+        <div class="proof-step">۱. S = 1 + 2 + ... + n را یک بار برعکس می‌نویسیم: S = n + (n-1) + ... + 1</div>
+        <div class="proof-step">۲. دو رابطه را با هم جمع می‌کنیم: 2S = n(n + 1)</div>
+        <div class="proof-step">۳. پس حاصل جمع برابر است با: S = n(n + 1) ÷ 2.</div>
+      </div>
+
+      <div class="card">
+        <h3>اثبات ۴: گنگ بودن جذر 2 (پیشرفته / نهم)</h3>
+        <div class="proof-step">۱. فرض خلف: √2 = p/q (ساده‌شده، بدون عامل مشترک).</div>
+        <div class="proof-step">۲. با به توان دو رساندن: 2q² = p² پس p زوج است (p = 2k).</div>
+        <div class="proof-step">۳. جایگذاری: 2q² = 4k² ⟹ q² = 2k² پس q هم زوج است (تناقض!).</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="lab3d" class="panel">
+    <div class="card" style="text-align:center;">
+      <h2>مکعب سه‌بعدی تعاملی (با موس یا انگشت بچرخانید)</h2>
+      <canvas id="canvas3d" width="400" height="320"></canvas>
+      <p style="font-size:0.85rem;color:var(--muted);">شبیه ساز حجم و یال‌های مکعب در فضا برای درک بهتر هندسه فضایی نهم و هشتم</p>
+    </div>
+  </div>
+
+  <div id="arena" class="panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <h2>میدان نبرد سوالات تیزهوشان و پیشرفته</h2>
+        <select id="levelFilter" style="width:auto;" onchange="loadQuestions()">
+          <option value="همه">همه سطوح</option>
+          <option value="هفتم">هفتم</option>
+          <option value="هشتم">هشتم</option>
+          <option value="نهم">نهم</option>
+          <option value="تیزهوشان">تیزهوشان</option>
+        </select>
+      </div>
+      <div id="quizBox" style="margin-top:15px;">در حال دریافت سوالات از سرور...</div>
+      <div id="quizFeedback" style="margin-top:12px;"></div>
+      <button style="margin-top:12px;" onclick="nextQuestion()">سوال بعدی</button>
+    </div>
+  </div>
+
+  <div id="leaderboard" class="panel">
+    <div class="card">
+      <h2>ثبت امتیاز و تابلو برترین‌ها (متصل به بک‌اند Flask)</h2>
+      <div class="grid" style="margin-bottom:15px;">
+        <div>
+          <label>نام و نام خانوادگی</label>
+          <input type="text" id="playerName" placeholder="مثلاً: علی رضایی">
+        </div>
+        <div>
+          <label>پایه تحصیلی</label>
+          <select id="playerGrade">
+            <option>هفتم</option>
+            <option selected>هشتم</option>
+            <option>نهم</option>
+          </select>
+        </div>
+      </div>
+      <button class="success" onclick="submitScore()">ثبت امتیاز فعلی در سرور</button>
+      <table>
+        <thead>
+          <tr><th>رتبه</th><th>نام دانش‌آموز</th><th>پایه</th><th>امتیاز</th><th>تاریخ</th></tr>
+        </thead>
+        <tbody id="boardBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  let xp = Number(localStorage.getItem('math_xp') || 0);
+  let questions = [];
+  let qIndex = 0;
+  let answered = false;
+
+  document.getElementById('xpDisplay').innerText = `امتیاز: ${xp} XP`;
+
+  function addXP(val) {
+    xp += val;
+    localStorage.setItem('math_xp', xp);
+    document.getElementById('xpDisplay').innerText = `امتیاز: ${xp} XP`;
+  }
+
+  function toggleTheme() {
+    const html = document.documentElement;
+    html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  }
+
+  function openTab(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    if (id === 'arena' && questions.length === 0) loadQuestions();
+    if (id === 'leaderboard') fetchLeaderboard();
+  }
+
+  function gcd(a, b) {
+    a = Math.abs(a); b = Math.abs(b);
+    while (b) { [a, b] = [b, a % b]; }
+    return a;
+  }
+
+  function isPrime(n) {
+    if (n < 2) return false;
+    for (let i = 2; i * i <= n; i++) if (n % i === 0) return false;
+    return true;
+  }
+
+  function calcG7() {
+    const a = Number(document.getElementById('g7a').value);
+    const b = Number(document.getElementById('g7b').value);
+    const g = gcd(a, b);
+    const l = (a && b) ? Math.abs(a * b) / g : 0;
+    document.getElementById('g7res').innerHTML =
+      `ب.م.م: <b>${g}</b> | ک.م.م: <b>${l}</b><br>عدد اول (${a}): ${isPrime(a) ? 'بله' : 'خیر'}`;
+  }
+
+  function calcG8() {
+    const a = Number(document.getElementById('g8a').value);
+    const b = Number(document.getElementById('g8b').value);
+    const n = Number(document.getElementById('g8n').value);
+    const c = Math.sqrt(a * a + b * b).toFixed(2);
+    const sumAngles = (n - 2) * 180;
+    const each = (sumAngles / n).toFixed(1);
+    document.getElementById('g8res').innerHTML =
+      `وتر مثلث: <b>${c}</b><br>مجموع زوایای ${n}-ضلعی: <b>${sumAngles}°</b> (هر زاویه منتظم: ${each}°)`;
+  }
+
+  function calcG9() {
+    const a = Number(document.getElementById('g9a').value);
+    const b = Number(document.getElementById('g9b').value);
+    const c = Number(document.getElementById('g9c').value);
+    const delta = b * b - 4 * a * c;
+    let out = `دلتا (Δ): <b>${delta}</b><br>`;
+    if (delta > 0 && a !== 0) {
+      const x1 = ((-b + Math.sqrt(delta)) / (2 * a)).toFixed(2);
+      const x2 = ((-b - Math.sqrt(delta)) / (2 * a)).toFixed(2);
+      out += `دو ریشه حقیقی: <b>x₁ = ${x1}</b> و <b>x₂ = ${x2}</b>`;
+    } else if (delta === 0 && a !== 0) {
+      out += `یک ریشه مضاعف: <b>x = ${(-b / (2 * a)).toFixed(2)}</b>`;
+    } else {
+      out += 'معادله ریشه حقیقی ندارد.';
+    }
+    document.getElementById('g9res').innerHTML = out;
+  }
+
+  const fallbackQuestions = [
+    { level: "تیزهوشان", topic: "نظریه اعداد", q: "باقی‌مانده تقسیم 2 به توان 100 بر 3 کدام است؟", options: ["0", "1", "2", "3"], ans: 1, explain: "توان‌های زوج 2 بر 3 باقی‌مانده 1 دارند." }
+  ];
+
+  async function loadQuestions() {
+    const level = document.getElementById('levelFilter').value;
+    try {
+      const res = await fetch(`/api/questions?level=${encodeURIComponent(level)}`);
+      questions = await res.json();
+    } catch {
+      questions = fallbackQuestions;
+    }
+    qIndex = 0;
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    answered = false;
+    document.getElementById('quizFeedback').innerHTML = '';
+    if (!questions.length) {
+      document.getElementById('quizBox').innerHTML = 'سوالی در این سطح یافت نشد.';
+      return;
+    }
+    const q = questions[qIndex];
+    let html = `<p style="font-size:0.85rem;color:var(--warning);">${q.level} | ${q.topic}</p>`;
+    html += `<p style="font-size:1.05rem;margin:8px 0;"><b>${q.q}</b></p>`;
+    q.options.forEach((opt, i) => {
+      html += `<button class="quiz-opt" onclick="checkAns(${i}, this)">${opt}</button>`;
+    });
+    document.getElementById('quizBox').innerHTML = html;
+  }
+
+  function checkAns(i, btn) {
+    if (answered) return;
+    answered = true;
+    const q = questions[qIndex];
+    const btns = document.querySelectorAll('.quiz-opt');
+    if (i === q.ans) {
+      btn.classList.add('correct');
+      addXP(20);
+      document.getElementById('quizFeedback').innerHTML = `<div class="result-box">آفرین! (+20 XP)<br>${q.explain}</div>`;
+    } else {
+      btn.classList.add('wrong');
+      btns[q.ans].classList.add('correct');
+      document.getElementById('quizFeedback').innerHTML = `<div class="result-box" style="border-color:var(--danger);">${q.explain}</div>`;
+    }
+  }
+
+  function nextQuestion() {
+    if (!questions.length) return;
+    qIndex = (qIndex + 1) % questions.length;
+    renderQuestion();
+  }
+
+  async function fetchLeaderboard() {
+    const tbody = document.getElementById('boardBody');
+    try {
+      const res = await fetch('/api/leaderboard');
+      const data = await res.json();
+      tbody.innerHTML = data.map((row, idx) =>
+        `<tr><td>${idx + 1}</td><td>${row.name}</td><td>${row.grade}</td><td><b>${row.xp}</b></td><td>${row.date}</td></tr>`
+      ).join('');
+    } catch {
+      tbody.innerHTML = '<tr><td colspan="5">برای مشاهده لیدربورد آنلاین، سرور بک‌اند را اجرا کنید.</td></tr>';
+    }
+  }
+
+  async function submitScore() {
+    const name = document.getElementById('playerName').value.trim();
+    const grade = document.getElementById('playerGrade').value;
+    if (!name) return alert('نام خود را وارد کنید');
+    try {
+      const res = await fetch('/api/score', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, grade, xp })
+      });
+      if (res.ok) fetchLeaderboard();
+    } catch {
+      alert('اتصال به سرور برقرار نشد.');
+    }
+  }
+
+  const canvas = document.getElementById('canvas3d');
+  const ctx = canvas.getContext('2d');
+  let angleX = 0.5, angleY = 0.5, dragging = false, lastX = 0, lastY = 0;
+  const pts = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
+  const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+
+  function drawCube() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const proj = pts.map(([x, y, z]) => {
+      let x1 = x * Math.cos(angleY) - z * Math.sin(angleY);
+      let z1 = z * Math.cos(angleY) + x * Math.sin(angleY);
+      let y1 = y * Math.cos(angleX) - z1 * Math.sin(angleX);
+      let z2 = z1 * Math.cos(angleX) + y * Math.sin(angleX);
+      const scale = 220 / (z2 + 4);
+      return [canvas.width / 2 + x1 * scale, canvas.height / 2 + y1 * scale];
+    });
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2.5;
+    edges.forEach(([a, b]) => {
+      ctx.beginPath();
+      ctx.moveTo(proj[a][0], proj[a][1]);
+      ctx.lineTo(proj[b][0], proj[b][1]);
+      ctx.stroke();
+    });
+  }
+  canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+  window.addEventListener('pointerup', () => dragging = false);
+  window.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    angleY += (e.clientX - lastX) * 0.01;
+    angleX += (e.clientY - lastY) * 0.01;
+    lastX = e.clientX; lastY = e.clientY;
+    drawCube();
+  });
+  drawCube();
+
+  let deferredPrompt;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    document.getElementById('installBtn').style.display = 'inline-block';
+  });
+  document.getElementById('installBtn').addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    deferredPrompt = null;
+  });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
